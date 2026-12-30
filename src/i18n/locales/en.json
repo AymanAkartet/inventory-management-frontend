@@ -750,5 +750,57 @@
         "saveFailed": "Unable to update the company default language. Please try again."
       }
     }
+  },
+  "suppliers": {
+    "subtitle": "Manage your suppliers and contact information.",
+    "add": "Add Supplier",
+    "all": "All Suppliers",
+    "toolbar": "View and manage your suppliers.",
+    "loading": "Loading suppliers...",
+    "loadError": "Failed to load suppliers.",
+    "unable": "Unable to display suppliers.",
+    "searchLabel": "Search suppliers",
+    "searchPlaceholder": "Search suppliers...",
+    "total": "Total Suppliers",
+    "table": {
+      "name": "Company Name",
+      "contact": "Contact Person",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "created": "Created At",
+      "actions": "Actions"
+    },
+    "form": {
+      "addTitle": "Add New Supplier",
+      "editTitle": "Edit Supplier",
+      "name": "Company Name",
+      "contact": "Contact Person",
+      "phone": "Phone Number",
+      "email": "Email Address",
+      "address": "Address",
+      "namePlaceholder": "Enter company name",
+      "contactPlaceholder": "Enter contact person",
+      "phonePlaceholder": "Enter phone number",
+      "emailPlaceholder": "Enter email address",
+      "addressPlaceholder": "Enter supplier address",
+      "saving": "Saving...",
+      "save": "Save Supplier",
+      "saveChanges": "Save Changes",
+      "required": "Company name is required.",
+      "invalid": "Please check the supplier information and email address.",
+      "saveError": "Failed to save supplier."
+    },
+    "success": {
+      "created": "Supplier created successfully!",
+      "updated": "Supplier updated successfully!",
+      "deleted": "Supplier deleted successfully!"
+    },
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"?",
+    "deleteError": "Failed to delete supplier.",
+    "empty": {
+      "none": "No suppliers yet. Add your first supplier.",
+      "noMatches": "No matching suppliers found."
+    }
   }
 }

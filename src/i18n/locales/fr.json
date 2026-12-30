@@ -750,5 +750,54 @@
         "saveFailed": "Impossible de mettre à jour la langue par défaut de l'entreprise. Veuillez réessayer."
       }
     }
+  },
+  "suppliers": {
+    "subtitle": "Gérez vos fournisseurs et leurs coordonnées.",
+    "addSupplier": "Ajouter un fournisseur",
+    "all": "Tous les fournisseurs",
+    "toolbarSubtitle": "Consultez et gérez vos fournisseurs.",
+    "loading": "Chargement des fournisseurs...",
+    "loadError": "Échec du chargement des fournisseurs.",
+    "displayError": "Impossible d’afficher les fournisseurs.",
+    "searchLabel": "Rechercher des fournisseurs",
+    "searchPlaceholder": "Rechercher des fournisseurs...",
+    "stats": {
+      "total": "Nombre total de fournisseurs"
+    },
+    "table": {
+      "companyName": "Nom de l’entreprise",
+      "contactPerson": "Personne à contacter",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "address": "Adresse",
+      "createdAt": "Date de création",
+      "actions": "Actions"
+    },
+    "form": {
+      "addTitle": "Ajouter un fournisseur",
+      "editTitle": "Modifier le fournisseur",
+      "nameRequired": "Le nom de l’entreprise est obligatoire.",
+      "namePlaceholder": "Saisir le nom de l’entreprise",
+      "contactPlaceholder": "Saisir le nom du contact",
+      "phonePlaceholder": "Saisir le numéro de téléphone",
+      "emailPlaceholder": "Saisir l’adresse e-mail",
+      "addressPlaceholder": "Saisir l’adresse du fournisseur",
+      "invalid": "Veuillez vérifier les informations du fournisseur et l’adresse e-mail.",
+      "saving": "Enregistrement...",
+      "save": "Enregistrer le fournisseur",
+      "saveChanges": "Enregistrer les modifications",
+      "saveError": "Échec de l’enregistrement du fournisseur."
+    },
+    "deleteConfirm": "Voulez-vous vraiment supprimer « {{name}} » ?",
+    "deleteError": "Échec de la suppression du fournisseur.",
+    "success": {
+      "created": "Fournisseur créé avec succès !",
+      "updated": "Fournisseur mis à jour avec succès !",
+      "deleted": "Fournisseur supprimé avec succès !"
+    },
+    "empty": {
+      "noSuppliers": "Aucun fournisseur pour le moment. Ajoutez votre premier fournisseur.",
+      "noMatches": "Aucun fournisseur correspondant trouvé."
+    }
   }
 }

@@ -750,5 +750,57 @@
         "saveFailed": "Şirket varsayılan dili güncellenemedi. Lütfen tekrar deneyin."
       }
     }
+  },
+  "suppliers": {
+    "subtitle": "Tedarikçilerinizi ve iletişim bilgilerini yönetin.",
+    "add": "Tedarikçi Ekle",
+    "all": "Tüm Tedarikçiler",
+    "toolbar": "Tedarikçilerinizi görüntüleyin ve yönetin.",
+    "loading": "Tedarikçiler yükleniyor...",
+    "loadError": "Tedarikçiler yüklenemedi.",
+    "unable": "Tedarikçiler görüntülenemiyor.",
+    "searchLabel": "Tedarikçi ara",
+    "searchPlaceholder": "Tedarikçilerde ara...",
+    "total": "Toplam Tedarikçi",
+    "table": {
+      "name": "Şirket Adı",
+      "contact": "İlgili Kişi",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "address": "Adres",
+      "created": "Oluşturulma Tarihi",
+      "actions": "İşlemler"
+    },
+    "form": {
+      "addTitle": "Yeni Tedarikçi Ekle",
+      "editTitle": "Tedarikçiyi Düzenle",
+      "name": "Şirket Adı",
+      "contact": "İlgili Kişi",
+      "phone": "Telefon Numarası",
+      "email": "E-posta Adresi",
+      "address": "Adres",
+      "namePlaceholder": "Şirket adını girin",
+      "contactPlaceholder": "İlgili kişinin adını girin",
+      "phonePlaceholder": "Telefon numarasını girin",
+      "emailPlaceholder": "E-posta adresini girin",
+      "addressPlaceholder": "Tedarikçi adresini girin",
+      "saving": "Kaydediliyor...",
+      "save": "Tedarikçiyi Kaydet",
+      "saveChanges": "Değişiklikleri Kaydet",
+      "required": "Şirket adı zorunludur.",
+      "invalid": "Lütfen tedarikçi bilgilerini ve e-posta adresini kontrol edin.",
+      "saveError": "Tedarikçi kaydedilemedi."
+    },
+    "success": {
+      "created": "Tedarikçi başarıyla oluşturuldu!",
+      "updated": "Tedarikçi başarıyla güncellendi!",
+      "deleted": "Tedarikçi başarıyla silindi!"
+    },
+    "deleteConfirm": "\"{{name}}\" adlı tedarikçiyi silmek istediğinizden emin misiniz?",
+    "deleteError": "Tedarikçi silinemedi.",
+    "empty": {
+      "none": "Henüz tedarikçi yok. İlk tedarikçinizi ekleyin.",
+      "noMatches": "Eşleşen tedarikçi bulunamadı."
+    }
   }
 }

@@ -750,5 +750,54 @@
         "saveFailed": "Şirket varsayılan dili güncellenemedi. Lütfen tekrar deneyin."
       }
     }
+  },
+  "suppliers": {
+    "subtitle": "Tedarikçilerinizi ve iletişim bilgilerini yönetin.",
+    "addSupplier": "Tedarikçi Ekle",
+    "all": "Tüm Tedarikçiler",
+    "toolbarSubtitle": "Tedarikçilerinizi görüntüleyin ve yönetin.",
+    "loading": "Tedarikçiler yükleniyor...",
+    "loadError": "Tedarikçiler yüklenemedi.",
+    "displayError": "Tedarikçiler görüntülenemiyor.",
+    "searchLabel": "Tedarikçileri ara",
+    "searchPlaceholder": "Tedarikçi ara...",
+    "stats": {
+      "total": "Toplam Tedarikçi"
+    },
+    "table": {
+      "companyName": "Şirket Adı",
+      "contactPerson": "İrtibat Kişisi",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "address": "Adres",
+      "createdAt": "Oluşturulma Tarihi",
+      "actions": "İşlemler"
+    },
+    "form": {
+      "addTitle": "Yeni Tedarikçi Ekle",
+      "editTitle": "Tedarikçiyi Düzenle",
+      "nameRequired": "Şirket adı zorunludur.",
+      "namePlaceholder": "Şirket adını girin",
+      "contactPlaceholder": "İrtibat kişisini girin",
+      "phonePlaceholder": "Telefon numarasını girin",
+      "emailPlaceholder": "E-posta adresini girin",
+      "addressPlaceholder": "Tedarikçi adresini girin",
+      "invalid": "Lütfen tedarikçi bilgilerini ve e-posta adresini kontrol edin.",
+      "saving": "Kaydediliyor...",
+      "save": "Tedarikçiyi Kaydet",
+      "saveChanges": "Değişiklikleri Kaydet",
+      "saveError": "Tedarikçi kaydedilemedi."
+    },
+    "deleteConfirm": "\"{{name}}\" adlı tedarikçiyi silmek istediğinizden emin misiniz?",
+    "deleteError": "Tedarikçi silinemedi.",
+    "success": {
+      "created": "Tedarikçi başarıyla oluşturuldu!",
+      "updated": "Tedarikçi başarıyla güncellendi!",
+      "deleted": "Tedarikçi başarıyla silindi!"
+    },
+    "empty": {
+      "noSuppliers": "Henüz tedarikçi yok. İlk tedarikçinizi ekleyin.",
+      "noMatches": "Eşleşen tedarikçi bulunamadı."
+    }
   }
 }

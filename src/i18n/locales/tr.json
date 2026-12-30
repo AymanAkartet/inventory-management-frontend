@@ -1,0 +1,754 @@
+{
+  "app": {
+    "name": "Envanter Yönetim Sistemi"
+  },
+  "navigation": {
+    "primaryLabel": "Ana gezinme",
+    "dashboard": "Kontrol Paneli",
+    "products": "Ürünler",
+    "categories": "Kategoriler",
+    "suppliers": "Tedarikçiler",
+    "customers": "Müşteriler",
+    "purchases": "Satın Alımlar",
+    "sales": "Satışlar",
+    "stockMovements": "Stok Hareketleri",
+    "lowStock": "Düşük Stok",
+    "reports": "Raporlar ve Analizler",
+    "users": "Kullanıcılar",
+    "settings": "Ayarlar"
+  },
+  "layout": {
+    "welcome": "Tekrar hoş geldiniz! Envanterinizde neler olup bittiğine göz atın."
+  },
+  "common": {
+    "actions": {
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "search": "Ara",
+      "close": "Kapat",
+      "confirm": "Onayla",
+      "logout": "Çıkış Yap",
+      "retry": "Tekrar dene",
+      "viewAll": "Tümünü Gör"
+    },
+    "loading": "Yükleniyor...",
+    "errors": {
+      "generic": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+      "network": "Sunucuya ulaşılamıyor. Lütfen tekrar deneyin.",
+      "unauthorized": "Bu işlemi yapma yetkiniz yok."
+    }
+  },
+  "dashboard": {
+    "stockIn": "Stok Girişi",
+    "stockOut": "Stok Çıkışı",
+    "stats": {
+      "totalProducts": "Toplam Ürün",
+      "totalProductsHint": "Envanterdeki ürünler",
+      "totalStock": "Toplam Stok",
+      "totalStockHint": "Şu anda stokta olan birimler",
+      "lowStockHint": "İlgilenilmesi gereken ürünler",
+      "stockOutHint": "Çıkan birimler"
+    },
+    "movements": {
+      "title": "Son Stok Hareketleri",
+      "subtitle": "En güncel envanter etkinliği",
+      "empty": "Son stok hareketi bulunmuyor."
+    },
+    "lowStock": {
+      "subtitle": "Minimum stok seviyesinin altındaki ürünler",
+      "skuLabel": "SKU:",
+      "minimumLabel": "Min:",
+      "empty": "Minimum stok seviyesinin altında ürün yok."
+    },
+    "loadError": "Kontrol paneli verileri yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "products": {
+    "subtitle": "Envanter ürünlerinizi yönetin.",
+    "addProduct": "Ürün Ekle",
+    "allProducts": "Tüm Ürünler",
+    "toolbarSubtitle": "Ürünlerinizi görüntüleyin ve yönetin",
+    "loading": "Ürünler yükleniyor...",
+    "loadError": "Ürünler yüklenemedi.",
+    "empty": "Ürün bulunamadı.",
+    "uncategorized": "Kategorisiz",
+    "stats": {
+      "lowStock": "Düşük Stoklu Ürünler"
+    },
+    "status": {
+      "inStock": "Stokta"
+    },
+    "filters": {
+      "categoryLabel": "Kategoriye göre filtrele",
+      "allCategories": "Tüm Kategoriler",
+      "searchLabel": "Ürün ara",
+      "searchPlaceholder": "Ada veya SKU'ya göre ara..."
+    },
+    "table": {
+      "productName": "Ürün Adı",
+      "sku": "SKU",
+      "category": "Kategori",
+      "price": "Fiyat",
+      "quantity": "Miktar",
+      "minimumStock": "Minimum Stok",
+      "status": "Durum",
+      "actions": "İşlemler"
+    },
+    "form": {
+      "addTitle": "Yeni Ürün Ekle",
+      "editTitle": "Ürünü Düzenle",
+      "description": "Açıklama",
+      "sellingPrice": "Satış Fiyatı",
+      "costPrice": "Maliyet Fiyatı",
+      "namePlaceholder": "Ürün adını girin",
+      "skuPlaceholder": "Benzersiz SKU girin",
+      "categoryPlaceholder": "Bir kategori seçin",
+      "descriptionPlaceholder": "Ürün açıklaması",
+      "saving": "Kaydediliyor...",
+      "save": "Ürünü Kaydet",
+      "saveChanges": "Değişiklikleri Kaydet",
+      "categoriesError": "Kategoriler yüklenemedi.",
+      "skuExists": "Bu SKU zaten mevcut. Lütfen başka bir SKU kullanın.",
+      "saveError": "Ürün kaydedilemedi."
+    },
+    "deleteConfirm": "\"{{name}}\" ürününü silmek istediğinizden emin misiniz?",
+    "deleteError": "Ürün silinemedi. İlgili stok hareketleri olabilir."
+  },
+  "categories": {
+    "subtitle": "Ürünlerinizi kategorilere ayırın.",
+    "addCategory": "Kategori Ekle",
+    "all": "Tüm Kategoriler",
+    "toolbarSubtitle": "Ürün kategorilerinizi görüntüleyin ve yönetin.",
+    "loading": "Kategoriler yükleniyor...",
+    "loadError": "Kategoriler yüklenemedi.",
+    "empty": "Kategori bulunamadı.",
+    "searchLabel": "Kategorileri ara",
+    "searchPlaceholder": "Kategorilerde ara...",
+    "deleteConfirm": "\"{{name}}\" kategorisini silmek istediğinizden emin misiniz?",
+    "deleteError": "Kategori silinemedi. Ürünlerin bu kategoriye atanıp atanmadığını kontrol edin.",
+    "stats": {
+      "total": "Toplam Kategori"
+    },
+    "table": {
+      "name": "Kategori Adı",
+      "description": "Açıklama",
+      "createdAt": "Oluşturulma Tarihi",
+      "actions": "İşlemler"
+    },
+    "form": {
+      "addTitle": "Yeni Kategori Ekle",
+      "editTitle": "Kategoriyi Düzenle",
+      "namePlaceholder": "Kategori adını girin",
+      "descriptionPlaceholder": "Kategori açıklamasını girin",
+      "saving": "Kaydediliyor...",
+      "save": "Kategoriyi Kaydet",
+      "saveChanges": "Değişiklikleri Kaydet",
+      "nameRequired": "Kategori adı zorunludur.",
+      "nameExists": "Bu kategori adı zaten mevcut.",
+      "saveError": "Kategori kaydedilemedi."
+    },
+    "success": {
+      "created": "Kategori başarıyla oluşturuldu!",
+      "updated": "Kategori başarıyla güncellendi!",
+      "deleted": "Kategori başarıyla silindi."
+    }
+  },
+  "stockMovements": {
+    "subtitle": "Stok girişlerini ve çıkışlarını takip edin.",
+    "loading": "Hareketler yükleniyor...",
+    "loadError": "Stok hareketleri yüklenemedi.",
+    "empty": "Henüz stok hareketi yok.",
+    "fields": {
+      "product": "Ürün",
+      "movementType": "Hareket Türü",
+      "quantity": "Miktar",
+      "date": "Tarih"
+    },
+    "form": {
+      "title": "Yeni Stok Hareketi",
+      "subtitle": "Gelen veya giden stoğu kaydedin.",
+      "productPlaceholder": "Bir ürün seçin",
+      "availableStock": "Mevcut stok:",
+      "quantityPlaceholder": "Miktarı girin",
+      "processing": "İşleniyor...",
+      "submit": "Hareketi Kaydet",
+      "createError": "Stok hareketi oluşturulamadı. Lütfen miktarı ve mevcut stoğu kontrol edin."
+    },
+    "history": {
+      "title": "Hareket Geçmişi",
+      "subtitle": "Tüm stok işlemlerini görüntüleyin."
+    },
+    "table": {
+      "productId": "Ürün Kimliği:"
+    },
+    "success": {
+      "in": "Stok başarıyla eklendi!",
+      "out": "Stok başarıyla çıkarıldı!"
+    }
+  },
+  "lowStock": {
+    "subtitle": "Yeniden stoklanması gereken ürünleri izleyin.",
+    "loading": "Düşük stoklu ürünler yükleniyor...",
+    "loadError": "Düşük stoklu ürünler yüklenemedi.",
+    "stats": {
+      "shortage": "Minimumun Altındaki Toplam Birim"
+    },
+    "toolbar": {
+      "title": "İlgilenilmesi Gereken Ürünler",
+      "subtitle": "Minimum stok seviyesinde veya altındaki ürünler."
+    },
+    "table": {
+      "availableQuantity": "Mevcut Miktar",
+      "unitsNeeded": "Gerekli Birim"
+    },
+    "empty": {
+      "noProducts": "Harika! Şu anda yeniden stoklanması gereken ürün yok.",
+      "noMatches": "Eşleşen ürün bulunamadı."
+    }
+  },
+  "sales": {
+    "subtitle": "Müşteri satışlarını ve giden ürünleri yönetin.",
+    "newSale": "Yeni Satış",
+    "loading": "Satışlar yükleniyor...",
+    "loadError": "Satış, ürün veya müşteri verileri yüklenemedi.",
+    "search": {
+      "label": "Satışlarda ara",
+      "placeholder": "Satış kimliği, müşteri veya duruma göre arayın..."
+    },
+    "stats": {
+      "total": "Toplam Satışlar",
+      "pending": "Bekleyen Satışlar",
+      "completed": "Tamamlanan Satışlar"
+    },
+    "fields": {
+      "customer": "Müşteri",
+      "unitPrice": "Birim Fiyat",
+      "lineTotal": "Satır Toplamı",
+      "totalSaleAmount": "Toplam Satış Tutarı"
+    },
+    "form": {
+      "title": "Yeni Satış Oluştur",
+      "customerPlaceholder": "Bir müşteri seçin",
+      "noCustomers": "Müşteri yok. Lütfen önce bir müşteri ekleyin.",
+      "itemsTitle": "Satış Kalemleri",
+      "itemsSubtitle": "Bu satışa ürün ve miktar ekleyin.",
+      "addItem": "Kalem Ekle",
+      "itemLabel": "Kalem {{number}}",
+      "removeItem": "Kaldır",
+      "productPlaceholder": "Ürün seçin",
+      "productOption": "{{name}} — Mevcut: {{quantity}}",
+      "note": "Yeni satışlar PENDING olarak kaydedilir. Stok yalnızca satış tamamlandıktan sonra azalır.",
+      "saving": "Kaydediliyor...",
+      "submit": "Satış Oluştur",
+      "customerRequired": "Lütfen bir müşteri seçin.",
+      "itemsInvalid": "Lütfen ürünleri seçin ve geçerli miktar ve fiyatlar girin."
+    },
+    "table": {
+      "saleId": "Satış Kimliği",
+      "customer": "Müşteri",
+      "products": "Ürünler",
+      "totalAmount": "Toplam Tutar",
+      "saleDate": "Satış Tarihi",
+      "legacySale": "Eski Satış"
+    },
+    "actions": {
+      "complete": "Tamamla"
+    },
+    "status": {
+      "pending": "Beklemede",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal Edildi",
+      "unknown": "Bilinmiyor"
+    },
+    "confirm": {
+      "complete": "Satış #{{id}} tamamlansın mı? Bu işlem ürün stoğunu azaltacaktır.",
+      "cancel": "Satış #{{id}} iptal edilsin mi?"
+    },
+    "success": {
+      "created": "Satış başarıyla oluşturuldu! Durum: PENDING.",
+      "completed": "Satış #{{id}} başarıyla tamamlandı. Stok güncellendi.",
+      "cancelled": "Satış #{{id}} başarıyla iptal edildi."
+    },
+    "errors": {
+      "create": "Satış oluşturulamadı.",
+      "complete": "Satış tamamlanamadı. Mevcut stoğu kontrol edin.",
+      "cancel": "Satış iptal edilemedi."
+    },
+    "empty": {
+      "noSales": "Henüz satış yok. İlk satışınızı oluşturun.",
+      "noMatches": "Eşleşen satış bulunamadı."
+    },
+    "list": {
+      "title": "Tüm Satışlar",
+      "subtitle": "Satışları ve tamamlanma durumlarını takip edin."
+    }
+  },
+  "purchases": {
+    "subtitle": "Tedarikçi satın alımlarını ve gelen ürünleri yönetin.",
+    "newPurchase": "Yeni Satın Alım",
+    "loading": "Satın alımlar yükleniyor...",
+    "loadError": "Satın alım verileri yüklenemedi.",
+    "search": {
+      "label": "Satın alımlarda ara",
+      "placeholder": "Satın alım kimliği, tedarikçi veya duruma göre arayın..."
+    },
+    "stats": {
+      "total": "Toplam Satın Alımlar",
+      "pending": "Bekleyen Satın Alımlar",
+      "received": "Teslim Alınan Satın Alımlar"
+    },
+    "fields": {
+      "supplier": "Tedarikçi",
+      "unitCost": "Birim Maliyet",
+      "lineTotal": "Satır Toplamı",
+      "totalPurchaseAmount": "Toplam Satın Alım Tutarı"
+    },
+    "form": {
+      "title": "Yeni Satın Alım Oluştur",
+      "supplierPlaceholder": "Bir tedarikçi seçin",
+      "noSuppliers": "Tedarikçi yok. Lütfen önce bir tedarikçi ekleyin.",
+      "itemsTitle": "Satın Alım Kalemleri",
+      "itemsSubtitle": "Bu satın alıma bir veya daha fazla ürün ekleyin.",
+      "addItem": "Kalem Ekle",
+      "itemLabel": "Kalem {{number}}",
+      "removeItem": "Kaldır",
+      "productPlaceholder": "Ürün seçin",
+      "note": "Yeni satın alımlar PENDING olarak kaydedilir. Stok yalnızca teslim almayı onayladıktan sonra artar.",
+      "saving": "Kaydediliyor...",
+      "submit": "Satın Alım Oluştur",
+      "supplierRequired": "Lütfen bir tedarikçi seçin.",
+      "itemsInvalid": "Lütfen her kalem için bir ürün seçin ve geçerli bir miktar ve birim maliyet girin."
+    },
+    "table": {
+      "purchaseId": "Satın Alım Kimliği",
+      "supplier": "Tedarikçi",
+      "products": "Ürünler",
+      "totalAmount": "Toplam Tutar",
+      "purchaseDate": "Satın Alım Tarihi",
+      "unknownSupplier": "Bilinmeyen Tedarikçi"
+    },
+    "actions": {
+      "receive": "Teslim Al"
+    },
+    "status": {
+      "pending": "Beklemede",
+      "received": "Teslim Alındı",
+      "cancelled": "İptal Edildi",
+      "unknown": "Bilinmiyor"
+    },
+    "confirm": {
+      "receive": "Satın Alım #{{id}} teslim alınsın mı? Bu işlem ürün stoğunu artıracaktır.",
+      "cancel": "Satın Alım #{{id}} iptal edilsin mi?"
+    },
+    "success": {
+      "created": "Satın alım başarıyla oluşturuldu! Durum: PENDING.",
+      "received": "Satın Alım #{{id}} başarıyla teslim alındı. Stok güncellendi.",
+      "cancelled": "Satın Alım #{{id}} başarıyla iptal edildi."
+    },
+    "errors": {
+      "create": "Satın alım oluşturulamadı.",
+      "receive": "Satın alım teslim alınamadı.",
+      "cancel": "Satın alım iptal edilemedi."
+    },
+    "empty": {
+      "noPurchases": "Henüz satın alım yok. İlk satın alımınızı oluşturun.",
+      "noMatches": "Eşleşen satın alım bulunamadı."
+    },
+    "list": {
+      "title": "Tüm Satın Alımlar",
+      "subtitle": "Satın alımları ve teslimat durumlarını takip edin."
+    }
+  },
+  "customers": {
+    "subtitle": "Müşterilerinizi ve iletişim bilgilerini yönetin.",
+    "addCustomer": "Müşteri Ekle",
+    "allCustomers": "Tüm Müşteriler",
+    "toolbarSubtitle": "Kayıtlı müşterilerinizi görüntüleyin ve yönetin.",
+    "loading": "Müşteriler yükleniyor...",
+    "loadError": "Müşteriler yüklenemedi.",
+    "unableToDisplay": "Müşteriler görüntülenemiyor.",
+    "search": {
+      "label": "Müşterilerde ara",
+      "placeholder": "Müşterilerde ara..."
+    },
+    "stats": {
+      "total": "Toplam Müşteri"
+    },
+    "table": {
+      "name": "Müşteri Adı",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "address": "Adres",
+      "createdAt": "Oluşturulma Tarihi"
+    },
+    "form": {
+      "addTitle": "Yeni Müşteri Ekle",
+      "editTitle": "Müşteriyi Düzenle",
+      "phoneLabel": "Telefon Numarası",
+      "emailLabel": "E-posta Adresi",
+      "namePlaceholder": "Müşteri adını girin",
+      "phonePlaceholder": "Telefon numarasını girin",
+      "emailPlaceholder": "E-posta adresini girin",
+      "addressPlaceholder": "Müşteri adresini girin",
+      "saving": "Kaydediliyor...",
+      "save": "Müşteriyi Kaydet",
+      "saveChanges": "Değişiklikleri Kaydet",
+      "saveError": "Müşteri kaydedilemedi. Bilgileri kontrol edin."
+    },
+    "deleteConfirm": "\"{{name}}\" müşterisini silmek istediğinizden emin misiniz?",
+    "deleteError": "Bu müşteri silinemiyor. Mevcut satışları olabilir.",
+    "success": {
+      "created": "Müşteri başarıyla oluşturuldu!",
+      "updated": "Müşteri başarıyla güncellendi!",
+      "deleted": "Müşteri başarıyla silindi!"
+    },
+    "empty": {
+      "noCustomers": "Henüz müşteri yok. İlk müşterinizi ekleyin.",
+      "noMatches": "Eşleşen müşteri bulunamadı."
+    }
+  },
+  "reports": {
+    "subtitle": "Finansal performansınızı izleyin ve bilinçli iş kararları verin.",
+    "notAvailable": "Mevcut Değil",
+    "periodLabel": "Rapor dönemi:",
+    "filters": {
+      "periodTitle": "Rapor Dönemi",
+      "startDate": "Başlangıç Tarihi",
+      "endDate": "Bitiş Tarihi"
+    },
+    "actions": {
+      "generate": "Rapor Oluştur",
+      "generating": "Oluşturuluyor...",
+      "reset": "Sıfırla",
+      "refresh": "Yenile",
+      "exportPdf": "PDF Dışa Aktar",
+      "exportingPdf": "PDF Dışa Aktarılıyor...",
+      "exportExcel": "Excel Dışa Aktar",
+      "exportingExcel": "Excel Dışa Aktarılıyor..."
+    },
+    "loading": {
+      "financial": "Finansal rapor yükleniyor...",
+      "inventory": "Envanter değerlemesi yükleniyor...",
+      "detailedSales": "Ayrıntılı satış raporu yükleniyor..."
+    },
+    "errors": {
+      "financial": "Finansal rapor yüklenemedi. Lütfen tekrar deneyin.",
+      "inventory": "Envanter değerlemesi yüklenemedi.",
+      "detailedSales": "Ayrıntılı satış raporu yüklenemedi."
+    },
+    "validation": {
+      "selectDateRange": "Lütfen başlangıç ve bitiş tarihlerinin ikisini de seçin.",
+      "selectBothDates": "Lütfen iki tarihi de seçin.",
+      "startAfterEnd": "Başlangıç tarihi bitiş tarihinden sonra olamaz."
+    },
+    "export": {
+      "emptyOrInvalid": "İndirilen dosya boş veya geçersiz.",
+      "unexpectedFileType": "Sunucu beklenmeyen bir dosya türü döndürdü.",
+      "failed": "{{format}} raporu dışa aktarılamadı. Lütfen tekrar deneyin.",
+      "failedGeneric": "Dışa aktarma başarısız oldu.",
+      "invalidFile": "Geçersiz dışa aktarma dosyası alındı."
+    },
+    "warnings": {
+      "historicalTitle": "Geçmiş Veri Uyarısı",
+      "financialHistorical": "{{number}} tamamlanmış satışın tamamlanma tarihi eksik ve tarih bazlı raporlardan hariç tutuluyor.",
+      "incompleteCostTitle": "Eksik Maliyet Verisi",
+      "incompleteCost": "Seçilen dönemdeki {{number}} satış kaleminin geçmiş maliyetleri eksik. Toplam SMM, brüt kâr ve kâr marjı güvenilir şekilde hesaplanamaz.",
+      "detailedHistorical": "{{number}} tamamlanmış satışın tamamlanma tarihi eksik ve bu rapordan hariç tutuluyor.",
+      "incompleteHistoricalTitle": "Eksik Geçmiş Maliyetler",
+      "incompleteHistorical": "{{number}} satış kaleminin geçmiş maliyetleri eksik. Kullanılamayan finansal değerler {{value}} olarak gösterilir.",
+      "inventoryTitle": "Envanter Veri Kalitesi Uyarısı",
+      "invalidCost": "Geçersiz maliyetli ürünler:",
+      "invalidSellingPrice": "Geçersiz satış fiyatlı ürünler:",
+      "invalidQuantity": "Geçersiz miktarlı ürünler:",
+      "knownInventoryValue": "Bilinen envanter değeri:",
+      "knownPotentialRevenue": "Bilinen potansiyel gelir:",
+      "unavailableTotals": "Kullanılamayan toplamlar {{value}} olarak gösterilir. Bilinen değerler kısmi olabilir.",
+      "knownCogs": "Bilinen SMM:",
+      "partialCostOnly": "(yalnızca kısmi maliyet)"
+    },
+    "quality": {
+      "label": "Veri Kalitesi:",
+      "complete": "Tam",
+      "incomplete": "Eksik",
+      "noSales": "Satış Yok"
+    },
+    "charts": {
+      "financialOverview": {
+        "title": "Finansal Genel Bakış",
+        "subtitle": "Gelir, maliyet ve brüt kâr karşılaştırması",
+        "revenue": "Gelir",
+        "cogs": "SMM",
+        "grossProfit": "Brüt Kâr"
+      },
+      "revenueBreakdown": {
+        "title": "Gelir Dağılımı",
+        "subtitle": "Gelirin maliyet ve kâr arasındaki dağılımı",
+        "grossMargin": "Brüt Kâr Marjı",
+        "grossProfit": "Brüt Kâr",
+        "costOfGoodsSold": "Satılan Malların Maliyeti"
+      },
+      "empty": {
+        "incompleteCostData": "Bu dağılımı görüntülemek için eksiksiz maliyet verisi gerekir.",
+        "noPositiveRevenue": "Seçilen dönemde pozitif gelir yok.",
+        "unavailable": "Negatif kâr veya geçersiz maliyet değerleri nedeniyle gelir dağılımı kullanılamıyor."
+      }
+    },
+    "financial": {
+      "footer": "Finansal hesaplamalar, satış tamamlandığında kaydedilen geçmiş ürün maliyetlerini kullanır.",
+      "kpi": {
+        "totalRevenue": {
+          "title": "Toplam Gelir",
+          "description": "Tamamlanan satışlardan elde edilen gelir"
+        },
+        "totalCogs": {
+          "title": "Satılan Malların Maliyeti",
+          "description": "Satılan ürünlerin geçmiş maliyeti"
+        },
+        "grossProfit": {
+          "title": "Brüt Kâr",
+          "description": "Toplam gelir eksi SMM"
+        },
+        "profitMargin": {
+          "title": "Kâr Marjı",
+          "description": "Gelirin yüzdesi olarak brüt kâr"
+        },
+        "completedSales": {
+          "description": "Tamamlanan işlem sayısı"
+        },
+        "unitsSold": {
+          "title": "Satılan Birimler",
+          "description": "Satılan toplam ürün birimi"
+        },
+        "averageOrderValue": {
+          "title": "Ortalama Sipariş Değeri",
+          "description": "Tamamlanan satış başına ortalama gelir"
+        },
+        "costDataQuality": {
+          "title": "Maliyet Verisi Kalitesi",
+          "description": "Dahil edilen satışlar için maliyet kapsamı"
+        }
+      }
+    },
+    "inventory": {
+      "title": "Envanter Değerlemesi",
+      "subtitle": "Güncel envanterin finansal genel bakışı",
+      "snapshot": "Güncel envanter anlık görüntüsü",
+      "footerEstimate": "Potansiyel gelir ve kâr; güncel stok, kayıtlı maliyetler ve satış fiyatlarına dayalı tahminlerdir. Gerçekleşmiş kâr değildir.",
+      "kpi": {
+        "totalInventoryValue": {
+          "title": "Toplam Envanter Değeri",
+          "description": "Kayıtlı maliyetle değerlenen güncel stok"
+        },
+        "potentialRevenue": {
+          "title": "Potansiyel Gelir",
+          "description": "Güncel satış fiyatlarından tahmini gelir"
+        },
+        "potentialGrossProfit": {
+          "title": "Potansiyel Brüt Kâr",
+          "description": "Potansiyel gelir eksi envanter maliyeti"
+        },
+        "potentialProfitMargin": {
+          "title": "Potansiyel Kâr Marjı",
+          "description": "Tahmini brüt kâr yüzdesi"
+        },
+        "totalStockUnits": {
+          "title": "Toplam Stok Birimi",
+          "description": "Pozitif stok miktarlarındaki birimler"
+        },
+        "totalProducts": {
+          "description": "Kayıtlı ürün sayısı"
+        },
+        "inStockProducts": {
+          "title": "Stokta Olan Ürünler",
+          "description": "Mevcut stoğu olan ürünler"
+        },
+        "outOfStockProducts": {
+          "title": "Stokta Olmayan Ürünler",
+          "description": "Stoğu sıfır olan ürünler"
+        }
+      }
+    },
+    "detailedSales": {
+      "title": "Ayrıntılı Satış Raporu",
+      "subtitle": "İşlem düzeyinde satış ve kârlılık analizi",
+      "periodTitle": "Satış Raporu Dönemi",
+      "footer": "Finansal değerler geçmiş maliyetleri kullanır. Özet toplamlar seçilen dönemin tamamını kapsar. Arama yalnızca tabloyu filtreler. Müşteri ve ürün adları güncel kayıtları yansıtır.",
+      "toolbar": {
+        "title": "Satış İşlemleri",
+        "showing": "{{total}} satış kaleminden {{shown}} tanesi gösteriliyor",
+        "searchLabel": "Satış işlemlerinde ara",
+        "searchPlaceholder": "Satış, müşteri, ürün ara..."
+      },
+      "table": {
+        "completedAt": "Tamamlanma Tarihi",
+        "qty": "Adet",
+        "revenue": "Gelir",
+        "cogs": "SMM",
+        "grossProfit": "Brüt Kâr",
+        "margin": "Marj"
+      },
+      "kpi": {
+        "totalRevenue": {
+          "title": "Toplam Gelir",
+          "description": "Tamamlanan satışlardan elde edilen gelir"
+        },
+        "totalCogs": {
+          "title": "Toplam SMM",
+          "description": "Satılan malların geçmiş maliyeti"
+        },
+        "grossProfit": {
+          "title": "Brüt Kâr",
+          "description": "Gelir eksi geçmiş maliyetler"
+        },
+        "profitMargin": {
+          "title": "Kâr Marjı",
+          "description": "Brüt kâr yüzdesi"
+        },
+        "completedSales": {
+          "description": "Tamamlanan işlemler"
+        },
+        "unitsSold": {
+          "title": "Satılan Birimler",
+          "description": "Satılan toplam birim"
+        },
+        "saleItems": {
+          "title": "Satış Kalemleri",
+          "description": "Bireysel satış satır kalemleri"
+        },
+        "costDataQuality": {
+          "title": "Maliyet Verisi Kalitesi",
+          "description": "Geçmiş maliyet kullanılabilirliği"
+        }
+      }
+    },
+    "empty": {
+      "financial": "Seçilen dönem için tarihli tamamlanmış satış bulunamadı.",
+      "detailedSales": "Bu dönemde tamamlanmış satış yok.",
+      "detailedSalesNoMatches": "Eşleşen satış bulunamadı."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "tr": "Türkçe",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "settings": {
+    "subtitle": "Hesabınızı, bölgesel tercihlerinizi ve şirket dilinizi yönetin.",
+    "errors": {
+      "invalidRequest": "Bazı ayar değerleri geçersiz. Lütfen formu gözden geçirip tekrar deneyin."
+    },
+    "languageSyncFailed": "Ayarlarınız kaydedildi ancak arayüz dili yenilenemedi. Yeni dili uygulamak için sayfayı yeniden yükleyin.",
+    "roles": {
+      "admin": "Yönetici",
+      "manager": "Müdür",
+      "stockKeeper": "Stok Sorumlusu",
+      "viewer": "Görüntüleyici"
+    },
+    "personal": {
+      "title": "Kişisel Bilgiler",
+      "subtitle": "Adınızı ve e-posta adresinizi güncelleyin.",
+      "username": "Kullanıcı adı",
+      "fullName": "Ad soyad",
+      "email": "E-posta",
+      "role": "Rol",
+      "readOnlyHint": "Kullanıcı adı ve rol burada değiştirilemez.",
+      "saving": "Kaydediliyor...",
+      "success": "Profil başarıyla güncellendi.",
+      "validation": {
+        "fullNameRequired": "Ad soyad zorunludur.",
+        "fullNameTooLong": "Ad soyad en fazla 160 karakter olabilir.",
+        "emailRequired": "E-posta zorunludur.",
+        "emailInvalid": "Geçerli bir e-posta adresi girin.",
+        "emailTooLong": "E-posta en fazla 254 karakter olabilir."
+      },
+      "errors": {
+        "emailExists": "Bu e-posta zaten kullanılıyor.",
+        "invalidProfile": "Lütfen profil bilgilerinizi kontrol edin.",
+        "loadFailed": "Profiliniz yüklenemedi.",
+        "saveFailed": "Profiliniz güncellenemedi. Lütfen tekrar deneyin."
+      }
+    },
+    "password": {
+      "title": "Şifre Değiştir",
+      "subtitle": "Oturum açmak için kullanılan şifreyi güncelleyin.",
+      "current": "Mevcut şifre",
+      "new": "Yeni şifre",
+      "confirm": "Yeni şifreyi onayla",
+      "policy": "Şifre 8 ile 72 UTF-8 baytı arasında olmalıdır.",
+      "showCurrent": "Mevcut şifreyi göster",
+      "hideCurrent": "Mevcut şifreyi gizle",
+      "showNew": "Yeni şifreyi göster",
+      "hideNew": "Yeni şifreyi gizle",
+      "showConfirm": "Şifre onayını göster",
+      "hideConfirm": "Şifre onayını gizle",
+      "submit": "Şifreyi Değiştir",
+      "submitting": "Değiştiriliyor...",
+      "success": "Şifre başarıyla değiştirildi.",
+      "validation": {
+        "currentRequired": "Mevcut şifre zorunludur.",
+        "newRequired": "Yeni şifre zorunludur.",
+        "confirmRequired": "Lütfen yeni şifrenizi onaylayın.",
+        "mismatch": "Yeni şifreler eşleşmiyor.",
+        "policy": "Yeni şifre 8 ile 72 UTF-8 baytı arasında olmalıdır."
+      },
+      "errors": {
+        "currentIncorrect": "Mevcut şifre yanlış.",
+        "sameAsCurrent": "Yeni şifre mevcut şifreden farklı olmalıdır.",
+        "invalidNewPassword": "Yeni şifre 8 ile 72 UTF-8 baytı arasında olmalıdır.",
+        "changeFailed": "Şifreniz değiştirilemedi. Lütfen tekrar deneyin."
+      }
+    },
+    "regional": {
+      "title": "Bölgesel Tercihler",
+      "subtitle": "Dilinizi ve bölgesel görüntüleme biçimlerinizi seçin.",
+      "language": "Dil",
+      "languageHint": "Şirket dilini izlemek için “Şirket varsayılanını kullan” seçeneğini seçin.",
+      "useCompanyDefault": "Şirket varsayılanını kullan",
+      "companyDefaultHint": "Şirket varsayılanı: {{language}}",
+      "timeZone": "Saat dilimi",
+      "timeZonePlaceholder": "örn. Africa/Casablanca",
+      "dateFormat": "Tarih biçimi",
+      "numberFormat": "Sayı biçimi",
+      "useDefault": "Varsayılanı kullan",
+      "empty": "Kişisel bölgesel tercih tanımlanmamış. Şirket varsayılanları kullanılıyor.",
+      "saving": "Kaydediliyor...",
+      "success": "Bölgesel tercihler başarıyla güncellendi.",
+      "validation": {
+        "timeZoneTooLong": "Saat dilimi en fazla 64 karakter olabilir."
+      },
+      "errors": {
+        "invalidTimeZone": "Geçerli bir saat dilimi girin.",
+        "loadFailed": "Bölgesel tercihleriniz yüklenemedi.",
+        "saveFailed": "Bölgesel tercihleriniz güncellenemedi. Lütfen tekrar deneyin."
+      },
+      "dateFormats": {
+        "iso": "ISO (YYYY-MM-DD)",
+        "dmySlash": "GG/AA/YYYY",
+        "mdySlash": "AA/GG/YYYY"
+      },
+      "numberFormats": {
+        "commaDot": "1,234.56",
+        "dotComma": "1.234,56",
+        "spaceComma": "1 234,56"
+      }
+    },
+    "company": {
+      "title": "Şirket Dili",
+      "subtitle": "Kişisel dil seçmemiş kullanıcılar için varsayılan dili ayarlayın.",
+      "currentDefault": "Mevcut şirket varsayılanı",
+      "defaultLanguage": "Şirket varsayılan dili",
+      "adminOnly": "Şirket varsayılan dilini yalnızca yöneticiler değiştirebilir.",
+      "inheritanceHint": "Kişisel dil seçmiş kullanıcılar kendi dillerini kullanmaya devam eder.",
+      "saving": "Güncelleniyor...",
+      "success": "Şirket varsayılan dili başarıyla güncellendi.",
+      "errors": {
+        "invalidLanguage": "Geçerli bir dil seçin.",
+        "notConfigured": "Şirket varsayılan dili yapılandırılmamış.",
+        "loadFailed": "Şirket varsayılan dili yüklenemedi.",
+        "saveFailed": "Şirket varsayılan dili güncellenemedi. Lütfen tekrar deneyin."
+      }
+    }
+  }
+}

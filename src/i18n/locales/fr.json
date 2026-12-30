@@ -1,0 +1,754 @@
+{
+  "app": {
+    "name": "Système de gestion d'inventaire"
+  },
+  "navigation": {
+    "primaryLabel": "Navigation principale",
+    "dashboard": "Tableau de bord",
+    "products": "Produits",
+    "categories": "Catégories",
+    "suppliers": "Fournisseurs",
+    "customers": "Clients",
+    "purchases": "Achats",
+    "sales": "Ventes",
+    "stockMovements": "Mouvements de stock",
+    "lowStock": "Stock faible",
+    "reports": "Rapports et analyses",
+    "users": "Utilisateurs",
+    "settings": "Paramètres"
+  },
+  "layout": {
+    "welcome": "Bon retour ! Voici ce qui se passe dans votre inventaire."
+  },
+  "common": {
+    "actions": {
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "search": "Rechercher",
+      "close": "Fermer",
+      "confirm": "Confirmer",
+      "logout": "Se déconnecter",
+      "retry": "Réessayer",
+      "viewAll": "Tout voir"
+    },
+    "loading": "Chargement...",
+    "errors": {
+      "generic": "Une erreur s'est produite. Veuillez réessayer.",
+      "network": "Impossible de joindre le serveur. Veuillez réessayer.",
+      "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action."
+    }
+  },
+  "dashboard": {
+    "stockIn": "Entrée en stock",
+    "stockOut": "Sortie de stock",
+    "stats": {
+      "totalProducts": "Total des produits",
+      "totalProductsHint": "Produits en inventaire",
+      "totalStock": "Stock total",
+      "totalStockHint": "Unités actuellement en stock",
+      "lowStockHint": "Produits à surveiller",
+      "stockOutHint": "Unités sorties"
+    },
+    "movements": {
+      "title": "Mouvements de stock récents",
+      "subtitle": "Activité récente de l'inventaire",
+      "empty": "Aucun mouvement de stock récent."
+    },
+    "lowStock": {
+      "subtitle": "Produits sous le stock minimum",
+      "skuLabel": "SKU :",
+      "minimumLabel": "Min :",
+      "empty": "Aucun produit n'est sous le stock minimum."
+    },
+    "loadError": "Impossible de charger les données du tableau de bord. Veuillez réessayer."
+  },
+  "products": {
+    "subtitle": "Gérez les produits de votre inventaire.",
+    "addProduct": "Ajouter un produit",
+    "allProducts": "Tous les produits",
+    "toolbarSubtitle": "Consultez et gérez vos produits",
+    "loading": "Chargement des produits...",
+    "loadError": "Impossible de charger les produits.",
+    "empty": "Aucun produit trouvé.",
+    "uncategorized": "Sans catégorie",
+    "stats": {
+      "lowStock": "Produits en stock faible"
+    },
+    "status": {
+      "inStock": "En stock"
+    },
+    "filters": {
+      "categoryLabel": "Filtrer par catégorie",
+      "allCategories": "Toutes les catégories",
+      "searchLabel": "Rechercher des produits",
+      "searchPlaceholder": "Rechercher par nom ou SKU..."
+    },
+    "table": {
+      "productName": "Nom du produit",
+      "sku": "SKU",
+      "category": "Catégorie",
+      "price": "Prix",
+      "quantity": "Quantité",
+      "minimumStock": "Stock minimum",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "form": {
+      "addTitle": "Ajouter un nouveau produit",
+      "editTitle": "Modifier le produit",
+      "description": "Description",
+      "sellingPrice": "Prix de vente",
+      "costPrice": "Prix de revient",
+      "namePlaceholder": "Saisissez le nom du produit",
+      "skuPlaceholder": "Saisissez un SKU unique",
+      "categoryPlaceholder": "Sélectionnez une catégorie",
+      "descriptionPlaceholder": "Description du produit",
+      "saving": "Enregistrement...",
+      "save": "Enregistrer le produit",
+      "saveChanges": "Enregistrer les modifications",
+      "categoriesError": "Impossible de charger les catégories.",
+      "skuExists": "Ce SKU existe déjà. Veuillez utiliser un autre SKU.",
+      "saveError": "Impossible d'enregistrer le produit."
+    },
+    "deleteConfirm": "Voulez-vous vraiment supprimer « {{name}} » ?",
+    "deleteError": "Impossible de supprimer le produit. Il peut avoir des mouvements de stock associés."
+  },
+  "categories": {
+    "subtitle": "Organisez vos produits en catégories.",
+    "addCategory": "Ajouter une catégorie",
+    "all": "Toutes les catégories",
+    "toolbarSubtitle": "Consultez et gérez les catégories de vos produits.",
+    "loading": "Chargement des catégories...",
+    "loadError": "Impossible de charger les catégories.",
+    "empty": "Aucune catégorie trouvée.",
+    "searchLabel": "Rechercher des catégories",
+    "searchPlaceholder": "Rechercher des catégories...",
+    "deleteConfirm": "Voulez-vous vraiment supprimer « {{name}} » ?",
+    "deleteError": "Impossible de supprimer la catégorie. Vérifiez si des produits y sont associés.",
+    "stats": {
+      "total": "Total des catégories"
+    },
+    "table": {
+      "name": "Nom de la catégorie",
+      "description": "Description",
+      "createdAt": "Date de création",
+      "actions": "Actions"
+    },
+    "form": {
+      "addTitle": "Ajouter une nouvelle catégorie",
+      "editTitle": "Modifier la catégorie",
+      "namePlaceholder": "Saisissez le nom de la catégorie",
+      "descriptionPlaceholder": "Saisissez la description de la catégorie",
+      "saving": "Enregistrement...",
+      "save": "Enregistrer la catégorie",
+      "saveChanges": "Enregistrer les modifications",
+      "nameRequired": "Le nom de la catégorie est obligatoire.",
+      "nameExists": "Ce nom de catégorie existe déjà.",
+      "saveError": "Impossible d'enregistrer la catégorie."
+    },
+    "success": {
+      "created": "Catégorie créée avec succès !",
+      "updated": "Catégorie mise à jour avec succès !",
+      "deleted": "Catégorie supprimée avec succès."
+    }
+  },
+  "stockMovements": {
+    "subtitle": "Suivez les entrées et sorties de stock.",
+    "loading": "Chargement des mouvements...",
+    "loadError": "Impossible de charger les mouvements de stock.",
+    "empty": "Aucun mouvement de stock pour le moment.",
+    "fields": {
+      "product": "Produit",
+      "movementType": "Type de mouvement",
+      "quantity": "Quantité",
+      "date": "Date"
+    },
+    "form": {
+      "title": "Nouveau mouvement de stock",
+      "subtitle": "Enregistrez une entrée ou une sortie de stock.",
+      "productPlaceholder": "Sélectionnez un produit",
+      "availableStock": "Stock disponible :",
+      "quantityPlaceholder": "Saisissez la quantité",
+      "processing": "Traitement...",
+      "submit": "Enregistrer le mouvement",
+      "createError": "Impossible de créer le mouvement de stock. Vérifiez la quantité et le stock disponible."
+    },
+    "history": {
+      "title": "Historique des mouvements",
+      "subtitle": "Consultez toutes les transactions de stock."
+    },
+    "table": {
+      "productId": "ID du produit :"
+    },
+    "success": {
+      "in": "Stock ajouté avec succès !",
+      "out": "Stock retiré avec succès !"
+    }
+  },
+  "lowStock": {
+    "subtitle": "Surveillez les produits qui doivent être réapprovisionnés.",
+    "loading": "Chargement des produits en stock faible...",
+    "loadError": "Impossible de charger les produits en stock faible.",
+    "stats": {
+      "shortage": "Total des unités sous le minimum"
+    },
+    "toolbar": {
+      "title": "Produits nécessitant une attention",
+      "subtitle": "Produits au niveau ou en dessous de leur stock minimum."
+    },
+    "table": {
+      "availableQuantity": "Quantité disponible",
+      "unitsNeeded": "Unités nécessaires"
+    },
+    "empty": {
+      "noProducts": "Parfait ! Aucun produit ne nécessite de réapprovisionnement pour le moment.",
+      "noMatches": "Aucun produit correspondant trouvé."
+    }
+  },
+  "sales": {
+    "subtitle": "Gérez les ventes clients et les produits sortants.",
+    "newSale": "Nouvelle vente",
+    "loading": "Chargement des ventes...",
+    "loadError": "Impossible de charger les ventes, les produits ou les clients.",
+    "search": {
+      "label": "Rechercher des ventes",
+      "placeholder": "Rechercher par ID de vente, client ou statut..."
+    },
+    "stats": {
+      "total": "Total des ventes",
+      "pending": "Ventes en attente",
+      "completed": "Ventes terminées"
+    },
+    "fields": {
+      "customer": "Client",
+      "unitPrice": "Prix unitaire",
+      "lineTotal": "Total de la ligne",
+      "totalSaleAmount": "Montant total de la vente"
+    },
+    "form": {
+      "title": "Créer une nouvelle vente",
+      "customerPlaceholder": "Sélectionnez un client",
+      "noCustomers": "Aucun client disponible. Veuillez d'abord ajouter un client.",
+      "itemsTitle": "Articles de la vente",
+      "itemsSubtitle": "Ajoutez des produits et des quantités à cette vente.",
+      "addItem": "Ajouter un article",
+      "itemLabel": "Article {{number}}",
+      "removeItem": "Supprimer",
+      "productPlaceholder": "Sélectionnez un produit",
+      "productOption": "{{name}} — Disponible : {{quantity}}",
+      "note": "Les nouvelles ventes sont enregistrées avec le statut PENDING. Le stock ne diminuera qu'après la finalisation de la vente.",
+      "saving": "Enregistrement...",
+      "submit": "Créer la vente",
+      "customerRequired": "Veuillez sélectionner un client.",
+      "itemsInvalid": "Veuillez sélectionner des produits et saisir des quantités et des prix valides."
+    },
+    "table": {
+      "saleId": "ID de la vente",
+      "customer": "Client",
+      "products": "Produits",
+      "totalAmount": "Montant total",
+      "saleDate": "Date de la vente",
+      "legacySale": "Vente historique"
+    },
+    "actions": {
+      "complete": "Terminer"
+    },
+    "status": {
+      "pending": "En attente",
+      "completed": "Terminée",
+      "cancelled": "Annulée",
+      "unknown": "Inconnu"
+    },
+    "confirm": {
+      "complete": "Confirmer la finalisation de la vente #{{id}} ? Cela diminuera le stock des produits.",
+      "cancel": "Voulez-vous vraiment annuler la vente #{{id}} ?"
+    },
+    "success": {
+      "created": "Vente créée avec succès ! Statut : PENDING.",
+      "completed": "Vente #{{id}} terminée avec succès. Le stock a été mis à jour.",
+      "cancelled": "Vente #{{id}} annulée avec succès."
+    },
+    "errors": {
+      "create": "Impossible de créer la vente.",
+      "complete": "Impossible de terminer la vente. Vérifiez le stock disponible.",
+      "cancel": "Impossible d'annuler la vente."
+    },
+    "empty": {
+      "noSales": "Aucune vente pour le moment. Créez votre première vente.",
+      "noMatches": "Aucune vente correspondante trouvée."
+    },
+    "list": {
+      "title": "Toutes les ventes",
+      "subtitle": "Suivez les ventes et leur statut de finalisation."
+    }
+  },
+  "purchases": {
+    "subtitle": "Gérez les achats fournisseurs et les produits entrants.",
+    "newPurchase": "Nouvel achat",
+    "loading": "Chargement des achats...",
+    "loadError": "Impossible de charger les données des achats.",
+    "search": {
+      "label": "Rechercher des achats",
+      "placeholder": "Rechercher par ID d'achat, fournisseur ou statut..."
+    },
+    "stats": {
+      "total": "Total des achats",
+      "pending": "Achats en attente",
+      "received": "Achats reçus"
+    },
+    "fields": {
+      "supplier": "Fournisseur",
+      "unitCost": "Coût unitaire",
+      "lineTotal": "Total de la ligne",
+      "totalPurchaseAmount": "Montant total de l'achat"
+    },
+    "form": {
+      "title": "Créer un nouvel achat",
+      "supplierPlaceholder": "Sélectionnez un fournisseur",
+      "noSuppliers": "Aucun fournisseur disponible. Veuillez d'abord ajouter un fournisseur.",
+      "itemsTitle": "Articles de l'achat",
+      "itemsSubtitle": "Ajoutez un ou plusieurs produits à cet achat.",
+      "addItem": "Ajouter un article",
+      "itemLabel": "Article {{number}}",
+      "removeItem": "Supprimer",
+      "productPlaceholder": "Sélectionnez un produit",
+      "note": "Les nouveaux achats sont enregistrés avec le statut PENDING. Le stock n'augmentera qu'après confirmation de la réception.",
+      "saving": "Enregistrement...",
+      "submit": "Créer l'achat",
+      "supplierRequired": "Veuillez sélectionner un fournisseur.",
+      "itemsInvalid": "Veuillez sélectionner un produit et saisir une quantité et un coût unitaire valides pour chaque article."
+    },
+    "table": {
+      "purchaseId": "ID de l'achat",
+      "supplier": "Fournisseur",
+      "products": "Produits",
+      "totalAmount": "Montant total",
+      "purchaseDate": "Date de l'achat",
+      "unknownSupplier": "Fournisseur inconnu"
+    },
+    "actions": {
+      "receive": "Réceptionner"
+    },
+    "status": {
+      "pending": "En attente",
+      "received": "Reçu",
+      "cancelled": "Annulé",
+      "unknown": "Inconnu"
+    },
+    "confirm": {
+      "receive": "Confirmer la réception de l'achat #{{id}} ? Cela augmentera le stock des produits.",
+      "cancel": "Voulez-vous vraiment annuler l'achat #{{id}} ?"
+    },
+    "success": {
+      "created": "Achat créé avec succès ! Statut : PENDING.",
+      "received": "Achat #{{id}} réceptionné avec succès. Le stock a été mis à jour.",
+      "cancelled": "Achat #{{id}} annulé avec succès."
+    },
+    "errors": {
+      "create": "Impossible de créer l'achat.",
+      "receive": "Impossible de réceptionner l'achat.",
+      "cancel": "Impossible d'annuler l'achat."
+    },
+    "empty": {
+      "noPurchases": "Aucun achat pour le moment. Créez votre premier achat.",
+      "noMatches": "Aucun achat correspondant trouvé."
+    },
+    "list": {
+      "title": "Tous les achats",
+      "subtitle": "Suivez les achats et leur statut de livraison."
+    }
+  },
+  "customers": {
+    "subtitle": "Gérez vos clients et leurs coordonnées.",
+    "addCustomer": "Ajouter un client",
+    "allCustomers": "Tous les clients",
+    "toolbarSubtitle": "Consultez et gérez vos clients enregistrés.",
+    "loading": "Chargement des clients...",
+    "loadError": "Impossible de charger les clients.",
+    "unableToDisplay": "Impossible d'afficher les clients.",
+    "search": {
+      "label": "Rechercher des clients",
+      "placeholder": "Rechercher des clients..."
+    },
+    "stats": {
+      "total": "Total des clients"
+    },
+    "table": {
+      "name": "Nom du client",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "address": "Adresse",
+      "createdAt": "Date de création"
+    },
+    "form": {
+      "addTitle": "Ajouter un nouveau client",
+      "editTitle": "Modifier le client",
+      "phoneLabel": "Numéro de téléphone",
+      "emailLabel": "Adresse e-mail",
+      "namePlaceholder": "Saisissez le nom du client",
+      "phonePlaceholder": "Saisissez le numéro de téléphone",
+      "emailPlaceholder": "Saisissez l'adresse e-mail",
+      "addressPlaceholder": "Saisissez l'adresse du client",
+      "saving": "Enregistrement...",
+      "save": "Enregistrer le client",
+      "saveChanges": "Enregistrer les modifications",
+      "saveError": "Impossible d'enregistrer le client. Vérifiez les informations."
+    },
+    "deleteConfirm": "Voulez-vous vraiment supprimer « {{name}} » ?",
+    "deleteError": "Impossible de supprimer ce client. Il peut avoir des ventes existantes.",
+    "success": {
+      "created": "Client créé avec succès !",
+      "updated": "Client mis à jour avec succès !",
+      "deleted": "Client supprimé avec succès !"
+    },
+    "empty": {
+      "noCustomers": "Aucun client pour le moment. Ajoutez votre premier client.",
+      "noMatches": "Aucun client correspondant trouvé."
+    }
+  },
+  "reports": {
+    "subtitle": "Surveillez votre performance financière et prenez des décisions commerciales éclairées.",
+    "notAvailable": "N/D",
+    "periodLabel": "Période du rapport :",
+    "filters": {
+      "periodTitle": "Période du rapport",
+      "startDate": "Date de début",
+      "endDate": "Date de fin"
+    },
+    "actions": {
+      "generate": "Générer le rapport",
+      "generating": "Génération...",
+      "reset": "Réinitialiser",
+      "refresh": "Actualiser",
+      "exportPdf": "Exporter en PDF",
+      "exportingPdf": "Exportation PDF...",
+      "exportExcel": "Exporter en Excel",
+      "exportingExcel": "Exportation Excel..."
+    },
+    "loading": {
+      "financial": "Chargement du rapport financier...",
+      "inventory": "Chargement de l'évaluation de l'inventaire...",
+      "detailedSales": "Chargement du rapport détaillé des ventes..."
+    },
+    "errors": {
+      "financial": "Impossible de charger le rapport financier. Veuillez réessayer.",
+      "inventory": "Impossible de charger l'évaluation de l'inventaire.",
+      "detailedSales": "Impossible de charger le rapport détaillé des ventes."
+    },
+    "validation": {
+      "selectDateRange": "Veuillez sélectionner une date de début et une date de fin.",
+      "selectBothDates": "Veuillez sélectionner les deux dates.",
+      "startAfterEnd": "La date de début ne peut pas être postérieure à la date de fin."
+    },
+    "export": {
+      "emptyOrInvalid": "Le fichier téléchargé est vide ou non valide.",
+      "unexpectedFileType": "Le serveur a renvoyé un type de fichier inattendu.",
+      "failed": "Impossible d'exporter le rapport {{format}}. Veuillez réessayer.",
+      "failedGeneric": "Échec de l'exportation.",
+      "invalidFile": "Fichier d'exportation non valide reçu."
+    },
+    "warnings": {
+      "historicalTitle": "Avertissement sur les données historiques",
+      "financialHistorical": "{{number}} vente(s) terminée(s) ont une date de finalisation manquante et sont exclues des rapports par date.",
+      "incompleteCostTitle": "Données de coût incomplètes",
+      "incompleteCost": "{{number}} article(s) de vente de la période sélectionnée ont des coûts historiques manquants. Le coût total des ventes, le bénéfice brut et le taux de marge ne peuvent pas être calculés de manière fiable.",
+      "detailedHistorical": "{{number}} ventes terminées ont une date de finalisation manquante et sont exclues de ce rapport.",
+      "incompleteHistoricalTitle": "Coûts historiques incomplets",
+      "incompleteHistorical": "{{number}} article(s) de vente ont des coûts historiques manquants. Les valeurs financières indisponibles sont affichées comme {{value}}.",
+      "inventoryTitle": "Avertissement sur la qualité des données d'inventaire",
+      "invalidCost": "Produits avec un coût non valide :",
+      "invalidSellingPrice": "Produits avec un prix de vente non valide :",
+      "invalidQuantity": "Produits avec une quantité non valide :",
+      "knownInventoryValue": "Valeur d'inventaire connue :",
+      "knownPotentialRevenue": "Chiffre d'affaires potentiel connu :",
+      "unavailableTotals": "Les totaux indisponibles sont affichés comme {{value}}. Les valeurs connues peuvent être partielles.",
+      "knownCogs": "Coût des ventes connu :",
+      "partialCostOnly": "(coût partiel uniquement)"
+    },
+    "quality": {
+      "label": "Qualité des données :",
+      "complete": "Complète",
+      "incomplete": "Incomplète",
+      "noSales": "Aucune vente"
+    },
+    "charts": {
+      "financialOverview": {
+        "title": "Aperçu financier",
+        "subtitle": "Comparaison du chiffre d'affaires, des coûts et du bénéfice brut",
+        "revenue": "Chiffre d'affaires",
+        "cogs": "Coût des ventes",
+        "grossProfit": "Bénéfice brut"
+      },
+      "revenueBreakdown": {
+        "title": "Répartition du chiffre d'affaires",
+        "subtitle": "Répartition du chiffre d'affaires entre coût et bénéfice",
+        "grossMargin": "Marge brute",
+        "grossProfit": "Bénéfice brut",
+        "costOfGoodsSold": "Coût des marchandises vendues"
+      },
+      "empty": {
+        "incompleteCostData": "Des données de coût complètes sont nécessaires pour afficher cette répartition.",
+        "noPositiveRevenue": "Aucun chiffre d'affaires positif sur la période sélectionnée.",
+        "unavailable": "La répartition du chiffre d'affaires est indisponible en cas de bénéfice négatif ou de valeurs de coût non valides."
+      }
+    },
+    "financial": {
+      "footer": "Les calculs financiers utilisent les coûts historiques des produits enregistrés lors de la finalisation de la vente.",
+      "kpi": {
+        "totalRevenue": {
+          "title": "Chiffre d'affaires total",
+          "description": "Chiffre d'affaires des ventes terminées"
+        },
+        "totalCogs": {
+          "title": "Coût des marchandises vendues",
+          "description": "Coût historique des produits vendus"
+        },
+        "grossProfit": {
+          "title": "Bénéfice brut",
+          "description": "Chiffre d'affaires total moins le coût des ventes"
+        },
+        "profitMargin": {
+          "title": "Taux de marge",
+          "description": "Bénéfice brut en pourcentage du chiffre d'affaires"
+        },
+        "completedSales": {
+          "description": "Nombre de transactions terminées"
+        },
+        "unitsSold": {
+          "title": "Unités vendues",
+          "description": "Total des unités de produits vendues"
+        },
+        "averageOrderValue": {
+          "title": "Panier moyen",
+          "description": "Chiffre d'affaires moyen par vente terminée"
+        },
+        "costDataQuality": {
+          "title": "Qualité des données de coût",
+          "description": "Couverture des coûts pour les ventes incluses"
+        }
+      }
+    },
+    "inventory": {
+      "title": "Évaluation de l'inventaire",
+      "subtitle": "Aperçu financier de l'inventaire actuel",
+      "snapshot": "Instantané actuel de l'inventaire",
+      "footerEstimate": "Le chiffre d'affaires et le bénéfice potentiels sont des estimations basées sur le stock actuel, les coûts enregistrés et les prix de vente. Il ne s'agit pas de bénéfices réalisés.",
+      "kpi": {
+        "totalInventoryValue": {
+          "title": "Valeur totale de l'inventaire",
+          "description": "Stock actuel valorisé au coût enregistré"
+        },
+        "potentialRevenue": {
+          "title": "Chiffre d'affaires potentiel",
+          "description": "Chiffre d'affaires estimé aux prix de vente actuels"
+        },
+        "potentialGrossProfit": {
+          "title": "Bénéfice brut potentiel",
+          "description": "Chiffre d'affaires potentiel moins le coût de l'inventaire"
+        },
+        "potentialProfitMargin": {
+          "title": "Taux de marge potentiel",
+          "description": "Pourcentage estimé de bénéfice brut"
+        },
+        "totalStockUnits": {
+          "title": "Total des unités en stock",
+          "description": "Unités issues des quantités de stock positives"
+        },
+        "totalProducts": {
+          "description": "Nombre de produits enregistrés"
+        },
+        "inStockProducts": {
+          "title": "Produits en stock",
+          "description": "Produits avec du stock disponible"
+        },
+        "outOfStockProducts": {
+          "title": "Produits en rupture de stock",
+          "description": "Produits avec un stock nul"
+        }
+      }
+    },
+    "detailedSales": {
+      "title": "Rapport détaillé des ventes",
+      "subtitle": "Analyse des ventes et de la rentabilité au niveau des transactions",
+      "periodTitle": "Période du rapport des ventes",
+      "footer": "Les valeurs financières utilisent les coûts historiques. Les totaux récapitulatifs couvrent toute la période sélectionnée. La recherche filtre uniquement le tableau. Les noms des clients et des produits reflètent les enregistrements actuels.",
+      "toolbar": {
+        "title": "Transactions de vente",
+        "showing": "Affichage de {{shown}} sur {{total}} articles de vente",
+        "searchLabel": "Rechercher dans les transactions de vente",
+        "searchPlaceholder": "Rechercher une vente, un client, un produit..."
+      },
+      "table": {
+        "completedAt": "Date de finalisation",
+        "qty": "Qté",
+        "revenue": "Chiffre d'affaires",
+        "cogs": "Coût des ventes",
+        "grossProfit": "Bénéfice brut",
+        "margin": "Marge"
+      },
+      "kpi": {
+        "totalRevenue": {
+          "title": "Chiffre d'affaires total",
+          "description": "Chiffre d'affaires des ventes terminées"
+        },
+        "totalCogs": {
+          "title": "Coût total des ventes",
+          "description": "Coût historique des marchandises vendues"
+        },
+        "grossProfit": {
+          "title": "Bénéfice brut",
+          "description": "Chiffre d'affaires moins les coûts historiques"
+        },
+        "profitMargin": {
+          "title": "Taux de marge",
+          "description": "Pourcentage de bénéfice brut"
+        },
+        "completedSales": {
+          "description": "Transactions terminées"
+        },
+        "unitsSold": {
+          "title": "Unités vendues",
+          "description": "Total des unités vendues"
+        },
+        "saleItems": {
+          "title": "Articles de vente",
+          "description": "Lignes individuelles des ventes"
+        },
+        "costDataQuality": {
+          "title": "Qualité des données de coût",
+          "description": "Disponibilité des coûts historiques"
+        }
+      }
+    },
+    "empty": {
+      "financial": "Aucune vente terminée datée n'a été trouvée pour la période sélectionnée.",
+      "detailedSales": "Aucune vente terminée sur cette période.",
+      "detailedSalesNoMatches": "Aucune vente correspondante trouvée."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "tr": "Türkçe",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "settings": {
+    "subtitle": "Gérez votre compte, vos préférences régionales et la langue de l'entreprise.",
+    "errors": {
+      "invalidRequest": "Certaines valeurs des paramètres sont invalides. Veuillez vérifier le formulaire et réessayer."
+    },
+    "languageSyncFailed": "Vos paramètres ont été enregistrés, mais la langue de l'interface n'a pas pu être actualisée. Rechargez la page pour appliquer la nouvelle langue.",
+    "roles": {
+      "admin": "Administrateur",
+      "manager": "Gestionnaire",
+      "stockKeeper": "Magasinier",
+      "viewer": "Lecteur"
+    },
+    "personal": {
+      "title": "Informations personnelles",
+      "subtitle": "Mettez à jour votre nom et votre adresse e-mail.",
+      "username": "Nom d'utilisateur",
+      "fullName": "Nom complet",
+      "email": "E-mail",
+      "role": "Rôle",
+      "readOnlyHint": "Le nom d'utilisateur et le rôle ne peuvent pas être modifiés ici.",
+      "saving": "Enregistrement...",
+      "success": "Profil mis à jour avec succès.",
+      "validation": {
+        "fullNameRequired": "Le nom complet est requis.",
+        "fullNameTooLong": "Le nom complet doit comporter 160 caractères ou moins.",
+        "emailRequired": "L'e-mail est requis.",
+        "emailInvalid": "Saisissez une adresse e-mail valide.",
+        "emailTooLong": "L'e-mail doit comporter 254 caractères ou moins."
+      },
+      "errors": {
+        "emailExists": "Cette adresse e-mail est déjà utilisée.",
+        "invalidProfile": "Veuillez vérifier les informations de votre profil.",
+        "loadFailed": "Impossible de charger votre profil.",
+        "saveFailed": "Impossible de mettre à jour votre profil. Veuillez réessayer."
+      }
+    },
+    "password": {
+      "title": "Changer le mot de passe",
+      "subtitle": "Mettez à jour le mot de passe utilisé pour vous connecter.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "policy": "Le mot de passe doit contenir entre 8 et 72 octets UTF-8.",
+      "showCurrent": "Afficher le mot de passe actuel",
+      "hideCurrent": "Masquer le mot de passe actuel",
+      "showNew": "Afficher le nouveau mot de passe",
+      "hideNew": "Masquer le nouveau mot de passe",
+      "showConfirm": "Afficher la confirmation du mot de passe",
+      "hideConfirm": "Masquer la confirmation du mot de passe",
+      "submit": "Changer le mot de passe",
+      "submitting": "Modification...",
+      "success": "Mot de passe modifié avec succès.",
+      "validation": {
+        "currentRequired": "Le mot de passe actuel est requis.",
+        "newRequired": "Le nouveau mot de passe est requis.",
+        "confirmRequired": "Veuillez confirmer votre nouveau mot de passe.",
+        "mismatch": "Les nouveaux mots de passe ne correspondent pas.",
+        "policy": "Le nouveau mot de passe doit contenir entre 8 et 72 octets UTF-8."
+      },
+      "errors": {
+        "currentIncorrect": "Le mot de passe actuel est incorrect.",
+        "sameAsCurrent": "Le nouveau mot de passe doit être différent du mot de passe actuel.",
+        "invalidNewPassword": "Le nouveau mot de passe doit contenir entre 8 et 72 octets UTF-8.",
+        "changeFailed": "Impossible de modifier votre mot de passe. Veuillez réessayer."
+      }
+    },
+    "regional": {
+      "title": "Préférences régionales",
+      "subtitle": "Choisissez votre langue et vos formats d'affichage régionaux.",
+      "language": "Langue",
+      "languageHint": "Sélectionnez « Utiliser la valeur par défaut de l'entreprise » pour suivre la langue de l'entreprise.",
+      "useCompanyDefault": "Utiliser la valeur par défaut de l'entreprise",
+      "companyDefaultHint": "Valeur par défaut de l'entreprise : {{language}}",
+      "timeZone": "Fuseau horaire",
+      "timeZonePlaceholder": "p. ex. Africa/Casablanca",
+      "dateFormat": "Format de date",
+      "numberFormat": "Format des nombres",
+      "useDefault": "Utiliser la valeur par défaut",
+      "empty": "Aucune préférence régionale personnelle n'est définie. Les valeurs par défaut de l'entreprise sont utilisées.",
+      "saving": "Enregistrement...",
+      "success": "Préférences régionales mises à jour avec succès.",
+      "validation": {
+        "timeZoneTooLong": "Le fuseau horaire doit comporter 64 caractères ou moins."
+      },
+      "errors": {
+        "invalidTimeZone": "Saisissez un fuseau horaire valide.",
+        "loadFailed": "Impossible de charger vos préférences régionales.",
+        "saveFailed": "Impossible de mettre à jour vos préférences régionales. Veuillez réessayer."
+      },
+      "dateFormats": {
+        "iso": "ISO (AAAA-MM-JJ)",
+        "dmySlash": "JJ/MM/AAAA",
+        "mdySlash": "MM/JJ/AAAA"
+      },
+      "numberFormats": {
+        "commaDot": "1,234.56",
+        "dotComma": "1.234,56",
+        "spaceComma": "1 234,56"
+      }
+    },
+    "company": {
+      "title": "Langue de l'entreprise",
+      "subtitle": "Définissez la langue par défaut pour les utilisateurs qui n'ont pas choisi de langue personnelle.",
+      "currentDefault": "Langue par défaut actuelle de l'entreprise",
+      "defaultLanguage": "Langue par défaut de l'entreprise",
+      "adminOnly": "Seuls les administrateurs peuvent modifier la langue par défaut de l'entreprise.",
+      "inheritanceHint": "Les utilisateurs ayant choisi une langue personnelle conservent la leur.",
+      "saving": "Mise à jour...",
+      "success": "Langue par défaut de l'entreprise mise à jour avec succès.",
+      "errors": {
+        "invalidLanguage": "Sélectionnez une langue valide.",
+        "notConfigured": "La langue par défaut de l'entreprise n'est pas configurée.",
+        "loadFailed": "Impossible de charger la langue par défaut de l'entreprise.",
+        "saveFailed": "Impossible de mettre à jour la langue par défaut de l'entreprise. Veuillez réessayer."
+      }
+    }
+  }
+}

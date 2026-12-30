@@ -1,0 +1,39 @@
+:root {
+  --app-font-family: Arial, "Segoe UI", Tahoma, "Noto Sans Arabic", "Dubai",
+    "Geeza Pro", sans-serif;
+  font-family: var(--app-font-family);
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir='rtl'] {
+  --app-font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Dubai",
+    "Geeza Pro", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--app-font-family);
+  text-align: start;
+}
+
+button,
+input {
+  font-family: inherit;
+}

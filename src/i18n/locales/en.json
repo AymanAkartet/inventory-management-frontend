@@ -1,0 +1,754 @@
+{
+  "app": {
+    "name": "Inventory Management System"
+  },
+  "navigation": {
+    "primaryLabel": "Primary navigation",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "categories": "Categories",
+    "suppliers": "Suppliers",
+    "customers": "Customers",
+    "purchases": "Purchases",
+    "sales": "Sales",
+    "stockMovements": "Stock Movements",
+    "lowStock": "Low Stock",
+    "reports": "Reports & Analytics",
+    "users": "Users",
+    "settings": "Settings"
+  },
+  "layout": {
+    "welcome": "Welcome back! Here's what's happening with your inventory."
+  },
+  "common": {
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "search": "Search",
+      "close": "Close",
+      "confirm": "Confirm",
+      "logout": "Logout",
+      "retry": "Retry",
+      "viewAll": "View All"
+    },
+    "loading": "Loading...",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "network": "Unable to reach the server. Please try again.",
+      "unauthorized": "You are not authorized to perform this action."
+    }
+  },
+  "dashboard": {
+    "stockIn": "Stock In",
+    "stockOut": "Stock Out",
+    "stats": {
+      "totalProducts": "Total Products",
+      "totalProductsHint": "Products in inventory",
+      "totalStock": "Total Stock",
+      "totalStockHint": "Units currently in stock",
+      "lowStockHint": "Products need attention",
+      "stockOutHint": "Units moved out"
+    },
+    "movements": {
+      "title": "Recent Stock Movements",
+      "subtitle": "Latest inventory activity",
+      "empty": "No recent stock movements."
+    },
+    "lowStock": {
+      "subtitle": "Products below minimum stock",
+      "skuLabel": "SKU:",
+      "minimumLabel": "Min:",
+      "empty": "No products are below minimum stock."
+    },
+    "loadError": "Unable to load dashboard data. Please try again."
+  },
+  "products": {
+    "subtitle": "Manage your inventory products.",
+    "addProduct": "Add Product",
+    "allProducts": "All Products",
+    "toolbarSubtitle": "View and manage your products",
+    "loading": "Loading products...",
+    "loadError": "Failed to load products.",
+    "empty": "No products found.",
+    "uncategorized": "Uncategorized",
+    "stats": {
+      "lowStock": "Low Stock Products"
+    },
+    "status": {
+      "inStock": "In Stock"
+    },
+    "filters": {
+      "categoryLabel": "Filter by category",
+      "allCategories": "All Categories",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search by name or SKU..."
+    },
+    "table": {
+      "productName": "Product Name",
+      "sku": "SKU",
+      "category": "Category",
+      "price": "Price",
+      "quantity": "Quantity",
+      "minimumStock": "Minimum Stock",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "form": {
+      "addTitle": "Add New Product",
+      "editTitle": "Edit Product",
+      "description": "Description",
+      "sellingPrice": "Selling Price",
+      "costPrice": "Cost Price",
+      "namePlaceholder": "Enter product name",
+      "skuPlaceholder": "Enter unique SKU",
+      "categoryPlaceholder": "Select a category",
+      "descriptionPlaceholder": "Product description",
+      "saving": "Saving...",
+      "save": "Save Product",
+      "saveChanges": "Save Changes",
+      "categoriesError": "Failed to load categories.",
+      "skuExists": "This SKU already exists. Please use another SKU.",
+      "saveError": "Failed to save product."
+    },
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"?",
+    "deleteError": "Failed to delete product. It may have related stock movements."
+  },
+  "categories": {
+    "subtitle": "Organize your products into categories.",
+    "addCategory": "Add Category",
+    "all": "All Categories",
+    "toolbarSubtitle": "View and manage your product categories.",
+    "loading": "Loading categories...",
+    "loadError": "Failed to load categories.",
+    "empty": "No categories found.",
+    "searchLabel": "Search categories",
+    "searchPlaceholder": "Search categories...",
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"?",
+    "deleteError": "Failed to delete category. Check whether products are assigned to it.",
+    "stats": {
+      "total": "Total Categories"
+    },
+    "table": {
+      "name": "Category Name",
+      "description": "Description",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "form": {
+      "addTitle": "Add New Category",
+      "editTitle": "Edit Category",
+      "namePlaceholder": "Enter category name",
+      "descriptionPlaceholder": "Enter category description",
+      "saving": "Saving...",
+      "save": "Save Category",
+      "saveChanges": "Save Changes",
+      "nameRequired": "Category name is required.",
+      "nameExists": "This category name already exists.",
+      "saveError": "Failed to save category."
+    },
+    "success": {
+      "created": "Category created successfully!",
+      "updated": "Category updated successfully!",
+      "deleted": "Category deleted successfully."
+    }
+  },
+  "stockMovements": {
+    "subtitle": "Track stock entries and exits.",
+    "loading": "Loading movements...",
+    "loadError": "Failed to load stock movements.",
+    "empty": "No stock movements yet.",
+    "fields": {
+      "product": "Product",
+      "movementType": "Movement Type",
+      "quantity": "Quantity",
+      "date": "Date"
+    },
+    "form": {
+      "title": "New Stock Movement",
+      "subtitle": "Record incoming or outgoing stock.",
+      "productPlaceholder": "Select a product",
+      "availableStock": "Available stock:",
+      "quantityPlaceholder": "Enter quantity",
+      "processing": "Processing...",
+      "submit": "Save Movement",
+      "createError": "Failed to create stock movement. Please check the quantity and available stock."
+    },
+    "history": {
+      "title": "Movement History",
+      "subtitle": "View all stock transactions."
+    },
+    "table": {
+      "productId": "Product ID:"
+    },
+    "success": {
+      "in": "Stock added successfully!",
+      "out": "Stock removed successfully!"
+    }
+  },
+  "lowStock": {
+    "subtitle": "Monitor products that need restocking.",
+    "loading": "Loading low stock products...",
+    "loadError": "Failed to load low stock products.",
+    "stats": {
+      "shortage": "Total Units Below Minimum"
+    },
+    "toolbar": {
+      "title": "Products Requiring Attention",
+      "subtitle": "Products at or below their minimum stock level."
+    },
+    "table": {
+      "availableQuantity": "Available Quantity",
+      "unitsNeeded": "Units Needed"
+    },
+    "empty": {
+      "noProducts": "Great! No products currently need restocking.",
+      "noMatches": "No matching products found."
+    }
+  },
+  "sales": {
+    "subtitle": "Manage customer sales and outgoing products.",
+    "newSale": "New Sale",
+    "loading": "Loading sales...",
+    "loadError": "Failed to load sales, products or customers data.",
+    "search": {
+      "label": "Search sales",
+      "placeholder": "Search by sale ID, customer or status..."
+    },
+    "stats": {
+      "total": "Total Sales",
+      "pending": "Pending Sales",
+      "completed": "Completed Sales"
+    },
+    "fields": {
+      "customer": "Customer",
+      "unitPrice": "Unit Price",
+      "lineTotal": "Line Total",
+      "totalSaleAmount": "Total Sale Amount"
+    },
+    "form": {
+      "title": "Create New Sale",
+      "customerPlaceholder": "Select a customer",
+      "noCustomers": "No customers available. Please add a customer first.",
+      "itemsTitle": "Sale Items",
+      "itemsSubtitle": "Add products and quantities to this sale.",
+      "addItem": "Add Item",
+      "itemLabel": "Item {{number}}",
+      "removeItem": "Remove",
+      "productPlaceholder": "Select product",
+      "productOption": "{{name}} — Available: {{quantity}}",
+      "note": "New sales are saved as PENDING. Stock will only decrease after completing the sale.",
+      "saving": "Saving...",
+      "submit": "Create Sale",
+      "customerRequired": "Please select a customer.",
+      "itemsInvalid": "Please select products and enter valid quantities and prices."
+    },
+    "table": {
+      "saleId": "Sale ID",
+      "customer": "Customer",
+      "products": "Products",
+      "totalAmount": "Total Amount",
+      "saleDate": "Sale Date",
+      "legacySale": "Legacy Sale"
+    },
+    "actions": {
+      "complete": "Complete"
+    },
+    "status": {
+      "pending": "Pending",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "unknown": "Unknown"
+    },
+    "confirm": {
+      "complete": "Confirm completing Sale #{{id}}? This will decrease product stock.",
+      "cancel": "Are you sure you want to cancel Sale #{{id}}?"
+    },
+    "success": {
+      "created": "Sale created successfully! Status: PENDING.",
+      "completed": "Sale #{{id}} completed successfully. Stock has been updated.",
+      "cancelled": "Sale #{{id}} cancelled successfully."
+    },
+    "errors": {
+      "create": "Failed to create sale.",
+      "complete": "Failed to complete sale. Check available stock.",
+      "cancel": "Failed to cancel sale."
+    },
+    "empty": {
+      "noSales": "No sales yet. Create your first sale.",
+      "noMatches": "No matching sales found."
+    },
+    "list": {
+      "title": "All Sales",
+      "subtitle": "Track sales and their completion status."
+    }
+  },
+  "purchases": {
+    "subtitle": "Manage supplier purchases and incoming products.",
+    "newPurchase": "New Purchase",
+    "loading": "Loading purchases...",
+    "loadError": "Failed to load purchases data.",
+    "search": {
+      "label": "Search purchases",
+      "placeholder": "Search by purchase ID, supplier or status..."
+    },
+    "stats": {
+      "total": "Total Purchases",
+      "pending": "Pending Purchases",
+      "received": "Received Purchases"
+    },
+    "fields": {
+      "supplier": "Supplier",
+      "unitCost": "Unit Cost",
+      "lineTotal": "Line Total",
+      "totalPurchaseAmount": "Total Purchase Amount"
+    },
+    "form": {
+      "title": "Create New Purchase",
+      "supplierPlaceholder": "Select a supplier",
+      "noSuppliers": "No suppliers available. Please add a supplier first.",
+      "itemsTitle": "Purchase Items",
+      "itemsSubtitle": "Add one or more products to this purchase.",
+      "addItem": "Add Item",
+      "itemLabel": "Item {{number}}",
+      "removeItem": "Remove",
+      "productPlaceholder": "Select product",
+      "note": "New purchases are saved as PENDING. Stock will only increase after confirming receipt.",
+      "saving": "Saving...",
+      "submit": "Create Purchase",
+      "supplierRequired": "Please select a supplier.",
+      "itemsInvalid": "Please select a product and enter a valid quantity and unit cost for every item."
+    },
+    "table": {
+      "purchaseId": "Purchase ID",
+      "supplier": "Supplier",
+      "products": "Products",
+      "totalAmount": "Total Amount",
+      "purchaseDate": "Purchase Date",
+      "unknownSupplier": "Unknown Supplier"
+    },
+    "actions": {
+      "receive": "Receive"
+    },
+    "status": {
+      "pending": "Pending",
+      "received": "Received",
+      "cancelled": "Cancelled",
+      "unknown": "Unknown"
+    },
+    "confirm": {
+      "receive": "Confirm receiving Purchase #{{id}}? This will increase product stock.",
+      "cancel": "Are you sure you want to cancel Purchase #{{id}}?"
+    },
+    "success": {
+      "created": "Purchase created successfully! Status: PENDING.",
+      "received": "Purchase #{{id}} received successfully. Stock has been updated.",
+      "cancelled": "Purchase #{{id}} cancelled successfully."
+    },
+    "errors": {
+      "create": "Failed to create purchase.",
+      "receive": "Failed to receive purchase.",
+      "cancel": "Failed to cancel purchase."
+    },
+    "empty": {
+      "noPurchases": "No purchases yet. Create your first purchase.",
+      "noMatches": "No matching purchases found."
+    },
+    "list": {
+      "title": "All Purchases",
+      "subtitle": "Track purchases and their delivery status."
+    }
+  },
+  "customers": {
+    "subtitle": "Manage your customers and their contact information.",
+    "addCustomer": "Add Customer",
+    "allCustomers": "All Customers",
+    "toolbarSubtitle": "View and manage your registered customers.",
+    "loading": "Loading customers...",
+    "loadError": "Failed to load customers.",
+    "unableToDisplay": "Unable to display customers.",
+    "search": {
+      "label": "Search customers",
+      "placeholder": "Search customers..."
+    },
+    "stats": {
+      "total": "Total Customers"
+    },
+    "table": {
+      "name": "Customer Name",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "createdAt": "Created At"
+    },
+    "form": {
+      "addTitle": "Add New Customer",
+      "editTitle": "Edit Customer",
+      "phoneLabel": "Phone Number",
+      "emailLabel": "Email Address",
+      "namePlaceholder": "Enter customer name",
+      "phonePlaceholder": "Enter phone number",
+      "emailPlaceholder": "Enter email address",
+      "addressPlaceholder": "Enter customer address",
+      "saving": "Saving...",
+      "save": "Save Customer",
+      "saveChanges": "Save Changes",
+      "saveError": "Failed to save customer. Check the information."
+    },
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"?",
+    "deleteError": "Cannot delete this customer. They may have existing sales.",
+    "success": {
+      "created": "Customer created successfully!",
+      "updated": "Customer updated successfully!",
+      "deleted": "Customer deleted successfully!"
+    },
+    "empty": {
+      "noCustomers": "No customers yet. Add your first customer.",
+      "noMatches": "No matching customers found."
+    }
+  },
+  "reports": {
+    "subtitle": "Monitor your financial performance and make informed business decisions.",
+    "notAvailable": "N/A",
+    "periodLabel": "Report period:",
+    "filters": {
+      "periodTitle": "Report Period",
+      "startDate": "Start Date",
+      "endDate": "End Date"
+    },
+    "actions": {
+      "generate": "Generate Report",
+      "generating": "Generating...",
+      "reset": "Reset",
+      "refresh": "Refresh",
+      "exportPdf": "Export PDF",
+      "exportingPdf": "Exporting PDF...",
+      "exportExcel": "Export Excel",
+      "exportingExcel": "Exporting Excel..."
+    },
+    "loading": {
+      "financial": "Loading financial report...",
+      "inventory": "Loading inventory valuation...",
+      "detailedSales": "Loading detailed sales report..."
+    },
+    "errors": {
+      "financial": "Failed to load financial report. Please try again.",
+      "inventory": "Failed to load inventory valuation.",
+      "detailedSales": "Failed to load detailed sales report."
+    },
+    "validation": {
+      "selectDateRange": "Please select both start and end dates.",
+      "selectBothDates": "Please select both dates.",
+      "startAfterEnd": "Start date cannot be after end date."
+    },
+    "export": {
+      "emptyOrInvalid": "The downloaded file is empty or invalid.",
+      "unexpectedFileType": "The server returned an unexpected file type.",
+      "failed": "Failed to export {{format}} report. Please try again.",
+      "failedGeneric": "Export failed.",
+      "invalidFile": "Invalid export file received."
+    },
+    "warnings": {
+      "historicalTitle": "Historical Data Warning",
+      "financialHistorical": "{{number}} completed sale(s) have missing completion dates and are excluded from date-based reports.",
+      "incompleteCostTitle": "Incomplete Cost Data",
+      "incompleteCost": "{{number}} sale item(s) in the selected period have missing historical costs. Total COGS, gross profit and profit margin cannot be calculated reliably.",
+      "detailedHistorical": "{{number}} completed sales have missing completion dates and are excluded from this report.",
+      "incompleteHistoricalTitle": "Incomplete Historical Costs",
+      "incompleteHistorical": "{{number}} sale items have missing historical costs. Unavailable financial values are shown as {{value}}.",
+      "inventoryTitle": "Inventory Data Quality Warning",
+      "invalidCost": "Products with invalid cost:",
+      "invalidSellingPrice": "Products with invalid selling price:",
+      "invalidQuantity": "Products with invalid quantity:",
+      "knownInventoryValue": "Known inventory value:",
+      "knownPotentialRevenue": "Known potential revenue:",
+      "unavailableTotals": "Unavailable totals are displayed as {{value}}. Known values may be partial.",
+      "knownCogs": "Known COGS:",
+      "partialCostOnly": "(partial cost only)"
+    },
+    "quality": {
+      "label": "Data Quality:",
+      "complete": "Complete",
+      "incomplete": "Incomplete",
+      "noSales": "No Sales"
+    },
+    "charts": {
+      "financialOverview": {
+        "title": "Financial Overview",
+        "subtitle": "Revenue, costs and gross profit comparison",
+        "revenue": "Revenue",
+        "cogs": "COGS",
+        "grossProfit": "Gross Profit"
+      },
+      "revenueBreakdown": {
+        "title": "Revenue Breakdown",
+        "subtitle": "Distribution of revenue between cost and profit",
+        "grossMargin": "Gross Margin",
+        "grossProfit": "Gross Profit",
+        "costOfGoodsSold": "Cost of Goods Sold"
+      },
+      "empty": {
+        "incompleteCostData": "Complete cost data is required to display this breakdown.",
+        "noPositiveRevenue": "No positive revenue in the selected period.",
+        "unavailable": "Revenue breakdown is unavailable for negative profit or invalid cost values."
+      }
+    },
+    "financial": {
+      "footer": "Financial calculations use historical product costs recorded at sale completion.",
+      "kpi": {
+        "totalRevenue": {
+          "title": "Total Revenue",
+          "description": "Revenue from completed sales"
+        },
+        "totalCogs": {
+          "title": "Cost of Goods Sold",
+          "description": "Historical cost of products sold"
+        },
+        "grossProfit": {
+          "title": "Gross Profit",
+          "description": "Total revenue minus COGS"
+        },
+        "profitMargin": {
+          "title": "Profit Margin",
+          "description": "Gross profit as a percentage of revenue"
+        },
+        "completedSales": {
+          "description": "Number of completed transactions"
+        },
+        "unitsSold": {
+          "title": "Units Sold",
+          "description": "Total product units sold"
+        },
+        "averageOrderValue": {
+          "title": "Average Order Value",
+          "description": "Average revenue per completed sale"
+        },
+        "costDataQuality": {
+          "title": "Cost Data Quality",
+          "description": "Cost coverage for included sales"
+        }
+      }
+    },
+    "inventory": {
+      "title": "Inventory Valuation",
+      "subtitle": "Current inventory financial overview",
+      "snapshot": "Current inventory snapshot",
+      "footerEstimate": "Potential revenue and profit are estimates based on current stock, recorded costs and selling prices. They are not realized profits.",
+      "kpi": {
+        "totalInventoryValue": {
+          "title": "Total Inventory Value",
+          "description": "Current stock valued at recorded cost"
+        },
+        "potentialRevenue": {
+          "title": "Potential Revenue",
+          "description": "Estimated revenue at current selling prices"
+        },
+        "potentialGrossProfit": {
+          "title": "Potential Gross Profit",
+          "description": "Potential revenue minus inventory cost"
+        },
+        "potentialProfitMargin": {
+          "title": "Potential Profit Margin",
+          "description": "Estimated gross profit percentage"
+        },
+        "totalStockUnits": {
+          "title": "Total Stock Units",
+          "description": "Units from positive stock quantities"
+        },
+        "totalProducts": {
+          "description": "Number of registered products"
+        },
+        "inStockProducts": {
+          "title": "In Stock Products",
+          "description": "Products with available stock"
+        },
+        "outOfStockProducts": {
+          "title": "Out of Stock Products",
+          "description": "Products with zero stock"
+        }
+      }
+    },
+    "detailedSales": {
+      "title": "Detailed Sales Report",
+      "subtitle": "Transaction-level sales and profitability analysis",
+      "periodTitle": "Sales Report Period",
+      "footer": "Financial values use historical costs. Summary totals cover the full selected period. Search filters the table only. Customer and product names reflect current records.",
+      "toolbar": {
+        "title": "Sales Transactions",
+        "showing": "Showing {{shown}} of {{total}} sale items",
+        "searchLabel": "Search sales transactions",
+        "searchPlaceholder": "Search sale, customer, product..."
+      },
+      "table": {
+        "completedAt": "Completed At",
+        "qty": "Qty",
+        "revenue": "Revenue",
+        "cogs": "COGS",
+        "grossProfit": "Gross Profit",
+        "margin": "Margin"
+      },
+      "kpi": {
+        "totalRevenue": {
+          "title": "Total Revenue",
+          "description": "Revenue from completed sales"
+        },
+        "totalCogs": {
+          "title": "Total COGS",
+          "description": "Historical cost of goods sold"
+        },
+        "grossProfit": {
+          "title": "Gross Profit",
+          "description": "Revenue minus historical costs"
+        },
+        "profitMargin": {
+          "title": "Profit Margin",
+          "description": "Gross profit percentage"
+        },
+        "completedSales": {
+          "description": "Completed transactions"
+        },
+        "unitsSold": {
+          "title": "Units Sold",
+          "description": "Total units sold"
+        },
+        "saleItems": {
+          "title": "Sale Items",
+          "description": "Individual sales line items"
+        },
+        "costDataQuality": {
+          "title": "Cost Data Quality",
+          "description": "Historical cost availability"
+        }
+      }
+    },
+    "empty": {
+      "financial": "No dated completed sales were found for the selected period.",
+      "detailedSales": "No completed sales in this period.",
+      "detailedSalesNoMatches": "No matching sales found."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "tr": "Türkçe",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "settings": {
+    "subtitle": "Manage your account, regional preferences, and company language.",
+    "errors": {
+      "invalidRequest": "Some settings values are invalid. Please review the form and try again."
+    },
+    "languageSyncFailed": "Your settings were saved, but the interface language could not be refreshed. Reload the page to apply the new language.",
+    "roles": {
+      "admin": "Administrator",
+      "manager": "Manager",
+      "stockKeeper": "Stock Keeper",
+      "viewer": "Viewer"
+    },
+    "personal": {
+      "title": "Personal Information",
+      "subtitle": "Update your name and email address.",
+      "username": "Username",
+      "fullName": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "readOnlyHint": "Username and role cannot be changed here.",
+      "saving": "Saving...",
+      "success": "Profile updated successfully.",
+      "validation": {
+        "fullNameRequired": "Full name is required.",
+        "fullNameTooLong": "Full name must be 160 characters or fewer.",
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "emailTooLong": "Email must be 254 characters or fewer."
+      },
+      "errors": {
+        "emailExists": "This email is already in use.",
+        "invalidProfile": "Please check your profile details.",
+        "loadFailed": "Unable to load your profile.",
+        "saveFailed": "Unable to update your profile. Please try again."
+      }
+    },
+    "password": {
+      "title": "Change Password",
+      "subtitle": "Update the password used to sign in.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "policy": "Password must be between 8 and 72 UTF-8 bytes.",
+      "showCurrent": "Show current password",
+      "hideCurrent": "Hide current password",
+      "showNew": "Show new password",
+      "hideNew": "Hide new password",
+      "showConfirm": "Show password confirmation",
+      "hideConfirm": "Hide password confirmation",
+      "submit": "Change Password",
+      "submitting": "Changing...",
+      "success": "Password changed successfully.",
+      "validation": {
+        "currentRequired": "Current password is required.",
+        "newRequired": "New password is required.",
+        "confirmRequired": "Please confirm your new password.",
+        "mismatch": "New passwords do not match.",
+        "policy": "New password must be between 8 and 72 UTF-8 bytes."
+      },
+      "errors": {
+        "currentIncorrect": "Current password is incorrect.",
+        "sameAsCurrent": "New password must differ from current password.",
+        "invalidNewPassword": "New password must be between 8 and 72 UTF-8 bytes.",
+        "changeFailed": "Unable to change your password. Please try again."
+      }
+    },
+    "regional": {
+      "title": "Regional Preferences",
+      "subtitle": "Choose your language and regional display formats.",
+      "language": "Language",
+      "languageHint": "Select “Use company default” to follow the company language.",
+      "useCompanyDefault": "Use company default",
+      "companyDefaultHint": "Company default: {{language}}",
+      "timeZone": "Time zone",
+      "timeZonePlaceholder": "e.g. Africa/Casablanca",
+      "dateFormat": "Date format",
+      "numberFormat": "Number format",
+      "useDefault": "Use default",
+      "empty": "No personal regional preferences are set. Company defaults are used.",
+      "saving": "Saving...",
+      "success": "Regional preferences updated successfully.",
+      "validation": {
+        "timeZoneTooLong": "Time zone must be 64 characters or fewer."
+      },
+      "errors": {
+        "invalidTimeZone": "Enter a valid time zone.",
+        "loadFailed": "Unable to load your regional preferences.",
+        "saveFailed": "Unable to update your regional preferences. Please try again."
+      },
+      "dateFormats": {
+        "iso": "ISO (YYYY-MM-DD)",
+        "dmySlash": "DD/MM/YYYY",
+        "mdySlash": "MM/DD/YYYY"
+      },
+      "numberFormats": {
+        "commaDot": "1,234.56",
+        "dotComma": "1.234,56",
+        "spaceComma": "1 234,56"
+      }
+    },
+    "company": {
+      "title": "Company Language",
+      "subtitle": "Set the default language for users who have not selected a personal language.",
+      "currentDefault": "Current company default",
+      "defaultLanguage": "Company default language",
+      "adminOnly": "Only administrators can change the company default language.",
+      "inheritanceHint": "Users with a personal language keep their own language.",
+      "saving": "Updating...",
+      "success": "Company default language updated successfully.",
+      "errors": {
+        "invalidLanguage": "Select a valid language.",
+        "notConfigured": "The company default language is not configured.",
+        "loadFailed": "Unable to load the company default language.",
+        "saveFailed": "Unable to update the company default language. Please try again."
+      }
+    }
+  }
+}

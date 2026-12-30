@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   getAllSuppliers,
   createSupplier,
@@ -25,6 +26,7 @@ import {
 } from 'lucide-react'
 
 function Suppliers() {
+  const { t } = useTranslation()
   const { formatDate, formatNumber } = useRegionalFormatters()
   const { user } = useAuth()
 
@@ -70,7 +72,7 @@ function Suppliers() {
         setError(
           err.response?.data?.detail ||
           err.response?.data?.message ||
-          'Failed to load suppliers.'
+          t('suppliers.loadError')
         )
       } finally {
         if (active) {
@@ -178,7 +180,7 @@ function Suppliers() {
     }
 
     if (!supplierData.name) {
-      setFormError('Company name is required.')
+      setFormError(t('suppliers.form.nameRequired'))
       return
     }
 
@@ -202,12 +204,12 @@ function Suppliers() {
           )
         )
 
-        setSuccess('Supplier updated successfully!')
+        setSuccess(t('suppliers.success.updated'))
       } else {
         const newSupplier = await createSupplier(supplierData)
 
         setSuppliers((previous) => [...previous, newSupplier])
-        setSuccess('Supplier created successfully!')
+        setSuccess(t('suppliers.success.created'))
       }
 
       setShowForm(false)
@@ -217,13 +219,13 @@ function Suppliers() {
 
       if (err.response?.status === 400) {
         setFormError(
-          'Please check the supplier information and email address.'
+          t('suppliers.form.invalid')
         )
       } else {
         setFormError(
           err.response?.data?.detail ||
           err.response?.data?.message ||
-          'Failed to save supplier.'
+          t('suppliers.form.saveError')
         )
       }
     } finally {
@@ -236,7 +238,7 @@ function Suppliers() {
     if (!canDelete) return
 
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${supplier.name}"?`
+      t('suppliers.deleteConfirm', { name: supplier.name })
     )
 
     if (!confirmed) return
@@ -251,14 +253,14 @@ function Suppliers() {
         previous.filter((item) => item.id !== supplier.id)
       )
 
-      setSuccess('Supplier deleted successfully!')
+      setSuccess(t('suppliers.success.deleted'))
     } catch (err) {
       console.error('Delete supplier error:', err)
 
       setError(
         err.response?.data?.detail ||
         err.response?.data?.message ||
-        'Failed to delete supplier.'
+        t('suppliers.deleteError')
       )
     }
   }
@@ -268,8 +270,8 @@ function Suppliers() {
       {/* Page Header */}
       <div className="suppliers-header">
         <div>
-          <h1>Suppliers</h1>
-          <p>Manage your suppliers and contact information.</p>
+          <h1>{t('navigation.suppliers')}</h1>
+          <p>{t('suppliers.subtitle')}</p>
         </div>
 
         {canManage && (
@@ -279,7 +281,7 @@ function Suppliers() {
             onClick={openAddForm}
           >
             <Plus size={18} />
-            Add Supplier
+            {t('suppliers.addSupplier')}
           </button>
         )}
       </div>
@@ -291,8 +293,8 @@ function Suppliers() {
             <div className="modal-header">
               <h2>
                 {editingSupplierId !== null
-                  ? 'Edit Supplier'
-                  : 'Add New Supplier'}
+                  ? t('suppliers.form.editTitle')
+                  : t('suppliers.form.addTitle')}
               </h2>
 
               <button
@@ -300,63 +302,63 @@ function Suppliers() {
                 className="close-modal-btn"
                 onClick={closeForm}
                 disabled={saving}
-                aria-label="Close form"
+                aria-label={t('common.actions.close')}
               >
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSubmit}>
-              <label htmlFor="supplier-name">Company Name *</label>
+              <label htmlFor="supplier-name">{t('suppliers.table.companyName')} *</label>
               <input
                 id="supplier-name"
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                placeholder="Enter company name"
+                placeholder={t('suppliers.form.namePlaceholder')}
                 required
                 maxLength={150}
               />
 
-              <label htmlFor="supplier-contact">Contact Person</label>
+              <label htmlFor="supplier-contact">{t('suppliers.table.contactPerson')}</label>
               <input
                 id="supplier-contact"
                 name="contactPerson"
                 value={formData.contactPerson}
                 onChange={handleInputChange}
-                placeholder="Enter contact person"
+                placeholder={t('suppliers.form.contactPlaceholder')}
                 maxLength={150}
               />
 
-              <label htmlFor="supplier-phone">Phone Number</label>
+              <label htmlFor="supplier-phone">{t('suppliers.table.phone')}</label>
               <input
                 id="supplier-phone"
                 type="tel"
                 name="phone"
                 value={formData.phone}
                 onChange={handleInputChange}
-                placeholder="Enter phone number"
+                placeholder={t('suppliers.form.phonePlaceholder')}
                 maxLength={30}
               />
 
-              <label htmlFor="supplier-email">Email Address</label>
+              <label htmlFor="supplier-email">{t('suppliers.table.email')}</label>
               <input
                 id="supplier-email"
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                placeholder="Enter email address"
+                placeholder={t('suppliers.form.emailPlaceholder')}
                 maxLength={254}
               />
 
-              <label htmlFor="supplier-address">Address</label>
+              <label htmlFor="supplier-address">{t('suppliers.table.address')}</label>
               <textarea
                 id="supplier-address"
                 name="address"
                 value={formData.address}
                 onChange={handleInputChange}
-                placeholder="Enter supplier address"
+                placeholder={t('suppliers.form.addressPlaceholder')}
                 maxLength={500}
               />
 
@@ -373,7 +375,7 @@ function Suppliers() {
                   onClick={closeForm}
                   disabled={saving}
                 >
-                  Cancel
+                  {t('common.actions.cancel')}
                 </button>
 
                 <button
@@ -382,10 +384,10 @@ function Suppliers() {
                   disabled={saving}
                 >
                   {saving
-                    ? 'Saving...'
+                    ? t('suppliers.form.saving')
                     : editingSupplierId !== null
-                      ? 'Save Changes'
-                      : 'Save Supplier'}
+                      ? t('suppliers.form.saveChanges')
+                      : t('suppliers.form.save')}
                 </button>
               </div>
             </form>
@@ -397,7 +399,7 @@ function Suppliers() {
       <section className="suppliers-stats">
         <div className="suppliers-stat-card">
           <div>
-            <span>Total Suppliers</span>
+            <span>{t('suppliers.stats.total')}</span>
             <h2>{formatNumber(suppliers.length)}</h2>
           </div>
           <Users size={26} />
@@ -408,8 +410,8 @@ function Suppliers() {
       <div className="suppliers-table-panel">
         <div className="suppliers-toolbar">
           <div>
-            <h2>All Suppliers</h2>
-            <p>View and manage your suppliers.</p>
+            <h2>{t('suppliers.all')}</h2>
+            <p>{t('suppliers.toolbarSubtitle')}</p>
           </div>
 
           <div className="suppliers-search">
@@ -417,10 +419,10 @@ function Suppliers() {
 
             <input
               type="text"
-              placeholder="Search suppliers..."
+              placeholder={t('suppliers.searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              aria-label="Search suppliers"
+              aria-label={t('suppliers.searchLabel')}
             />
           </div>
         </div>
@@ -438,20 +440,20 @@ function Suppliers() {
         )}
 
         {loading ? (
-          <p>Loading suppliers...</p>
+          <p>{t('suppliers.loading')}</p>
         ) : error && suppliers.length === 0 ? (
-          <p>Unable to display suppliers.</p>
+          <p>{t('suppliers.displayError')}</p>
         ) : (
           <table className="suppliers-table">
             <thead>
               <tr>
-                <th>Company Name</th>
-                <th>Contact Person</th>
-                <th>Phone</th>
-                <th>Email</th>
-                <th>Address</th>
-                <th>Created At</th>
-                <th>Actions</th>
+                <th>{t('suppliers.table.companyName')}</th>
+                <th>{t('suppliers.table.contactPerson')}</th>
+                <th>{t('suppliers.table.phone')}</th>
+                <th>{t('suppliers.table.email')}</th>
+                <th>{t('suppliers.table.address')}</th>
+                <th>{t('suppliers.table.createdAt')}</th>
+                <th>{t('suppliers.table.actions')}</th>
               </tr>
             </thead>
 
@@ -495,7 +497,7 @@ function Suppliers() {
                           onClick={() => openEditForm(supplier)}
                         >
                           <Pencil size={15} />
-                          Edit
+                          {t('common.actions.edit')}
                         </button>
                       )}
 
@@ -506,7 +508,7 @@ function Suppliers() {
                           onClick={() => handleDeleteSupplier(supplier)}
                         >
                           <Trash2 size={15} />
-                          Delete
+                          {t('common.actions.delete')}
                         </button>
                       )}
                     </div>
@@ -518,8 +520,8 @@ function Suppliers() {
                 <tr>
                   <td colSpan="7" className="empty-suppliers">
                     {suppliers.length === 0
-                      ? 'No suppliers yet. Add your first supplier.'
-                      : 'No matching suppliers found.'}
+                      ? t('suppliers.empty.noSuppliers')
+                      : t('suppliers.empty.noMatches')}
                   </td>
                 </tr>
               )}

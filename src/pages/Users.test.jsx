@@ -1,4 +1,4 @@
-import {
+﻿import {
   act,
   render,
   screen,
@@ -7,6 +7,8 @@ import {
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { changeLanguage } from '../i18n'
+import { DEFAULT_LANGUAGE_CODE } from '../i18n/languages'
 import Users from './Users'
 
 vi.mock('../auth/useAuth', () => ({
@@ -182,6 +184,34 @@ describe('Users page', () => {
     deleteUser.mockResolvedValue(undefined)
   })
 
+  it('translates the page into all supported languages', async () => {
+    const languages = [
+      { code: 'en', title: 'User Management', addUser: 'Add User' },
+      { code: 'fr', title: 'Gestion des utilisateurs', addUser: 'Ajouter un utilisateur' },
+      { code: 'tr', title: 'Kullanıcı Yönetimi', addUser: 'Kullanıcı Ekle' },
+      { code: 'ar', title: 'إدارة المستخدمين', addUser: 'إضافة مستخدم' },
+    ]
+
+    renderUsers()
+    await waitForLoadedUsers()
+
+    try {
+      for (const language of languages) {
+        await act(async () => {
+          await changeLanguage(language.code)
+        })
+
+        expect(screen.getByText(language.title)).toBeInTheDocument()
+        expect(
+          screen.getByRole('button', { name: language.addUser })
+        ).toBeInTheDocument()
+      }
+    } finally {
+      await act(async () => {
+        await changeLanguage(DEFAULT_LANGUAGE_CODE)
+      })
+    }
+  })
   it('loads the user list and displays only safe user fields', async () => {
     renderUsers()
 
@@ -746,3 +776,4 @@ describe('Users page', () => {
     }
   })
 })
+

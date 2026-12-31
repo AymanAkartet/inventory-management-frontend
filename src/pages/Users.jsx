@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   CheckCircle2,
   Pencil,
@@ -23,15 +24,12 @@ import { useAuth } from '../auth/useAuth'
 import { useRegionalFormatters } from '../regional/RegionalPreferencesContext'
 
 const ROLE_OPTIONS = [
-  { value: ROLES.ADMIN, label: 'Administrator' },
-  { value: ROLES.MANAGER, label: 'Manager' },
-  { value: ROLES.STOCK_KEEPER, label: 'Stock Keeper' },
-  { value: ROLES.VIEWER, label: 'Viewer' },
+  { value: ROLES.ADMIN, key: 'roles.ADMIN' },
+  { value: ROLES.MANAGER, key: 'roles.MANAGER' },
+  { value: ROLES.STOCK_KEEPER, key: 'roles.STOCK_KEEPER' },
+  { value: ROLES.VIEWER, key: 'roles.VIEWER' },
 ]
 
-const ROLE_LABELS = Object.fromEntries(
-  ROLE_OPTIONS.map((option) => [option.value, option.label])
-)
 
 const VALID_ROLES = new Set(ROLE_OPTIONS.map((option) => option.value))
 
@@ -93,51 +91,53 @@ function getApiErrorMessage(error, fallback) {
   return fallback
 }
 
-function validateForm(formData, isEdit) {
+function validateForm(formData, isEdit, t) {
   const username = formData.username.trim()
   const email = formData.email.trim()
   const fullName = formData.fullName.trim()
 
   if (!isEdit && !username) {
-    return 'Username is required.'
+    return t('users.usernameRequired')
   }
 
   if (!email) {
-    return 'Email is required.'
+    return t('users.emailRequired')
   }
 
   if (!EMAIL_PATTERN.test(email)) {
-    return 'Enter a valid email address.'
+    return t('users.emailInvalid')
   }
 
   if (!fullName) {
-    return 'Full name is required.'
+    return t('users.fullNameRequired')
   }
 
   if (!VALID_ROLES.has(formData.role)) {
-    return 'Select a valid role.'
+    return t('users.roleInvalid')
   }
 
   if (!isEdit) {
     if (!formData.password) {
-      return 'Password is required.'
+      return t('users.passwordRequired')
     }
 
     const passwordBytes = new TextEncoder().encode(formData.password).length
 
     if (passwordBytes < 8 || passwordBytes > 72) {
-      return 'Password must be between 8 and 72 UTF-8 bytes'
+      return t('users.passwordInvalid')
     }
   }
 
   return ''
 }
 
-function getRoleLabel(role) {
-  return ROLE_LABELS[role] || role || 'Unknown'
+function getRoleLabel(role, t) {
+  const option = ROLE_OPTIONS.find((item) => item.value === role)
+  return option ? t(`users.${option.key}`) : (role || t('users.unknown'))
 }
 
 function Users() {
+  const { t } = useTranslation()
   const { formatDate, formatNumber } = useRegionalFormatters()
   const { user: currentUser } = useAuth()
   const canManage = canManageUsers(currentUser?.role)
@@ -178,7 +178,7 @@ function Users() {
         setListError(
           getApiErrorMessage(
             error,
-            'Failed to load users. Please try again.'
+            t('users.failedLoad')
           )
         )
       })
@@ -213,7 +213,7 @@ function Users() {
       await refreshUsers()
     } catch (error) {
       setListError(
-        getApiErrorMessage(error, 'Failed to load users. Please try again.')
+        getApiErrorMessage(error, t('users.failedLoad'))
       )
     } finally {
       setLoading(false)
@@ -281,7 +281,7 @@ function Users() {
     }
 
     const isEdit = editingUser !== null
-    const validationError = validateForm(formData, isEdit)
+    const validationError = validateForm(formData, isEdit, t)
 
     if (validationError) {
       setFormError(validationError)
@@ -321,15 +321,15 @@ function Users() {
         setListError(
           getApiErrorMessage(
             refreshError,
-            'The user was saved, but the list could not be refreshed.'
+            t('users.savedRefresh')
           )
         )
       }
 
       setSuccess(
         isEdit
-          ? 'User updated successfully.'
-          : 'User created successfully.'
+          ? t('users.updatedSuccess')
+          : t('users.createdSuccess')
       )
       setShowForm(false)
       resetForm()
@@ -338,8 +338,8 @@ function Users() {
         getApiErrorMessage(
           error,
           isEdit
-            ? 'Failed to update user. Please try again.'
-            : 'Failed to create user. Please try again.'
+            ? t('users.failedUpdate')
+            : t('users.failedCreate')
         )
       )
     } finally {
@@ -389,19 +389,19 @@ function Users() {
         setListError(
           getApiErrorMessage(
             refreshError,
-            'The user was deleted, but the list could not be refreshed.'
+            t('users.deletedRefresh')
           )
         )
       }
 
-      setSuccess(`User "${target.username}" deleted successfully.`)
+      setSuccess(t('users.deletedSuccess', { username: target.username }))
       setUserToDelete(null)
       setDeleteError('')
     } catch (error) {
       setDeleteError(
         getApiErrorMessage(
           error,
-          'Failed to delete user. Please try again.'
+          t('users.failedDelete')
         )
       )
     } finally {
@@ -421,7 +421,7 @@ function Users() {
       user.fullName,
       user.email,
       user.role,
-      getRoleLabel(user.role),
+      getRoleLabel(user.role, t),
     ]
       .join(' ')
       .toLowerCase()
@@ -439,8 +439,8 @@ function Users() {
     <div className="users-page">
       <div className="users-header">
         <div>
-          <h1>User Management</h1>
-          <p>Create and manage accounts, roles, and access status.</p>
+          <h1>{t("users.title")}</h1>
+          <p>{t("users.subtitle")}</p>
         </div>
 
         {canManage && (
@@ -451,7 +451,7 @@ function Users() {
             disabled={hasActiveMutation}
           >
             <Plus size={18} />
-            Add User
+            {t("users.addUser")}
           </button>
         )}
       </div>
@@ -466,7 +466,7 @@ function Users() {
           >
             <div className="modal-header">
               <h2 id="user-form-title">
-                {editingUser ? 'Edit User' : 'Create User'}
+                {editingUser ? t('users.editUser') : t('users.createUser')}
               </h2>
 
               <button
@@ -474,7 +474,7 @@ function Users() {
                 className="close-modal-btn"
                 onClick={closeForm}
                 disabled={saving}
-                aria-label="Close user form"
+                aria-label={t("users.close")}
               >
                 <X size={20} />
               </button>
@@ -483,24 +483,24 @@ function Users() {
             <form onSubmit={handleSubmit} noValidate>
               {editingUser ? (
                 <div className="users-readonly-field">
-                  <span className="users-readonly-label">Username</span>
+                  <span className="users-readonly-label">{t("users.username")}</span>
                   <strong className="users-readonly-value">
                     {editingUser.username}
                   </strong>
                   <span className="users-readonly-note">
-                    Username cannot be changed after the account is created.
+                    {t('users.usernameReadonly')}
                   </span>
                 </div>
               ) : (
                 <>
-                  <label htmlFor="user-username">Username</label>
+                  <label htmlFor="user-username">{t("users.username")}</label>
                   <input
                     id="user-username"
                     name="username"
                     type="text"
                     value={formData.username}
                     onChange={handleInputChange}
-                    placeholder="Enter a username"
+                    placeholder={t("users.usernamePlaceholder")}
                     autoComplete="off"
                     disabled={saving}
                     required
@@ -509,27 +509,27 @@ function Users() {
                 </>
               )}
 
-              <label htmlFor="user-email">Email</label>
+              <label htmlFor="user-email">{t("users.email")}</label>
               <input
                 id="user-email"
                 name="email"
                 type="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                placeholder="Enter an email address"
+                placeholder={t("users.emailPlaceholder")}
                 autoComplete="off"
                 disabled={saving}
                 required
               />
 
-              <label htmlFor="user-fullname">Full name</label>
+              <label htmlFor="user-fullname">{t("users.fullName")}</label>
               <input
                 id="user-fullname"
                 name="fullName"
                 type="text"
                 value={formData.fullName}
                 onChange={handleInputChange}
-                placeholder="Enter the user's full name"
+                placeholder={t("users.fullNamePlaceholder")}
                 autoComplete="off"
                 disabled={saving}
                 required
@@ -537,14 +537,14 @@ function Users() {
 
               {!editingUser && (
                 <>
-                  <label htmlFor="user-password">Password</label>
+                  <label htmlFor="user-password">{t("users.password")}</label>
                   <input
                     id="user-password"
                     name="password"
                     type="password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    placeholder="Enter a temporary password"
+                    placeholder={t("users.passwordPlaceholder")}
                     autoComplete="new-password"
                     aria-describedby="user-password-help"
                     disabled={saving}
@@ -554,12 +554,12 @@ function Users() {
                     id="user-password-help"
                     className="users-field-note"
                   >
-                    Password must be between 8 and 72 UTF-8 bytes.
+                    {t('users.passwordHelp')}
                   </p>
                 </>
               )}
 
-              <label htmlFor="user-role">Role</label>
+              <label htmlFor="user-role">{t("users.role")}</label>
               <select
                 id="user-role"
                 name="role"
@@ -570,7 +570,7 @@ function Users() {
               >
                 {ROLE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
-                    {option.label} ({option.value})
+                    {t(`users.${option.key}`)} ({option.value})
                   </option>
                 ))}
               </select>
@@ -584,7 +584,7 @@ function Users() {
                   onChange={handleInputChange}
                   disabled={saving}
                 />
-                <label htmlFor="user-enabled">Account enabled</label>
+                <label htmlFor="user-enabled">{t("users.accountEnabled")}</label>
               </div>
 
               {formError && (
@@ -610,11 +610,11 @@ function Users() {
                 >
                   {saving
                     ? editingUser
-                      ? 'Saving...'
-                      : 'Creating...'
+                      ? t('users.saving')
+                      : t('users.creating')
                     : editingUser
-                      ? 'Save Changes'
-                      : 'Create User'}
+                      ? t('users.saveChanges')
+                      : t('users.createUser')}
                 </button>
               </div>
             </form>
@@ -632,14 +632,14 @@ function Users() {
             aria-describedby="delete-user-description"
           >
             <div className="modal-header">
-              <h2 id="delete-user-title">Delete User</h2>
+              <h2 id="delete-user-title">{t("users.deleteTitle")}</h2>
 
               <button
                 type="button"
                 className="close-modal-btn"
                 onClick={closeDeleteDialog}
                 disabled={deleting}
-                aria-label="Close delete confirmation"
+                aria-label={t("users.close")}
               >
                 <X size={20} />
               </button>
@@ -647,13 +647,11 @@ function Users() {
 
             <div className="users-confirm-body">
               <p id="delete-user-description">
-                Are you sure you want to delete{' '}
-                <strong>{userToDelete.username}</strong>? This action cannot
-                be undone.
+                {t('users.deleteQuestion', { username: userToDelete.username })}
               </p>
 
               <p className="users-modal-note">
-                The server prevents deleting the last enabled Administrator.
+                {t('users.lastAdmin')}
               </p>
 
               {deleteError && (
@@ -680,17 +678,17 @@ function Users() {
                 disabled={deleting}
               >
                 <Trash2 size={16} />
-                {deleting ? 'Deleting...' : 'Delete User'}
+                {deleting ? t('users.deleting') : t('users.deleteTitle')}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      <section className="users-stats" aria-label="User summary">
+      <section className="users-stats" aria-label={t("users.title")}>
         <div className="users-stat-card">
           <div>
-            <span>Total Users</span>
+            <span>{t("users.totalUsers")}</span>
             <h2>{loading ? '—' : formatNumber(users.length)}</h2>
           </div>
           <UsersIcon size={26} aria-hidden="true" />
@@ -698,7 +696,7 @@ function Users() {
 
         <div className="users-stat-card">
           <div>
-            <span>Enabled Accounts</span>
+            <span>{t("users.enabledAccounts")}</span>
             <h2>{loading ? '—' : formatNumber(enabledCount)}</h2>
           </div>
           <UserCheck size={26} aria-hidden="true" />
@@ -706,7 +704,7 @@ function Users() {
 
         <div className="users-stat-card">
           <div>
-            <span>Administrators</span>
+            <span>{t("users.administrators")}</span>
             <h2>{loading ? '—' : formatNumber(adminCount)}</h2>
           </div>
           <ShieldCheck size={26} aria-hidden="true" />
@@ -716,8 +714,8 @@ function Users() {
       <section className="users-table-panel">
         <div className="users-toolbar">
           <div>
-            <h2>All Users</h2>
-            <p>Review user accounts, roles, and access status.</p>
+            <h2>{t("users.allUsers")}</h2>
+            <p>{t("users.toolbarSubtitle")}</p>
           </div>
 
           <div className="users-search">
@@ -726,8 +724,8 @@ function Users() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search users..."
-              aria-label="Search users"
+              placeholder={t("users.searchPlaceholder")}
+              aria-label={t("users.searchLabel")}
               disabled={loading}
             />
           </div>
@@ -743,7 +741,7 @@ function Users() {
         {loading ? (
           <div className="users-state" role="status">
             <UsersIcon size={34} aria-hidden="true" />
-            <p>Loading users...</p>
+            <p>{t("users.loading")}</p>
           </div>
         ) : listError && users.length === 0 ? (
           <div className="users-state users-state-error" role="alert">
@@ -754,7 +752,7 @@ function Users() {
               className="users-retry-btn"
               onClick={handleRetryLoad}
             >
-              Try again
+              {t("users.tryAgain")}
             </button>
           </div>
         ) : (
@@ -767,7 +765,7 @@ function Users() {
                   className="users-retry-btn"
                   onClick={handleRetryLoad}
                 >
-                  Try again
+                  {t("users.tryAgain")}
                 </button>
               </div>
             )}
@@ -775,13 +773,13 @@ function Users() {
             <table className="users-table">
               <thead>
                 <tr>
-                  <th>Username</th>
-                  <th>Full Name</th>
-                  <th>Email</th>
-                  <th>Role</th>
-                  <th>Status</th>
-                  <th>Created</th>
-                  <th>Actions</th>
+                  <th>{t("users.username")}</th>
+                  <th>{t("users.fullName")}</th>
+                  <th>{t("users.email")}</th>
+                  <th>{t("users.role")}</th>
+                  <th>{t("users.status")}</th>
+                  <th>{t("users.created")}</th>
+                  <th>{t("users.actions")}</th>
                 </tr>
               </thead>
 
@@ -818,7 +816,7 @@ function Users() {
                         ).toLowerCase()}`}
                         title={user.role}
                       >
-                        {getRoleLabel(user.role)}
+                        {getRoleLabel(user.role, t)}
                       </span>
                     </td>
 
@@ -832,7 +830,7 @@ function Users() {
                           className="users-status-dot"
                           aria-hidden="true"
                         />
-                        {user.enabled ? 'Enabled' : 'Disabled'}
+                        {user.enabled ? t('users.enabled') : t('users.disabled')}
                       </span>
                     </td>
 
@@ -848,9 +846,9 @@ function Users() {
                             className="edit-product-btn"
                             onClick={() => openEditForm(user)}
                             disabled={hasActiveMutation}
-                            aria-label={`Edit user ${user.username}`}
+                            aria-label={t("users.editUser") + " " + user.username}
                           >
-                            <Pencil size={15} />
+                            +
                             Edit
                           </button>
                         )}
@@ -861,9 +859,9 @@ function Users() {
                             className="delete-product-btn"
                             onClick={() => openDeleteDialog(user)}
                             disabled={hasActiveMutation}
-                            aria-label={`Delete user ${user.username}`}
+                            aria-label={t("users.deleteTitle") + " " + user.username}
                           >
-                            <Trash2 size={15} />
+                            +
                             Delete
                           </button>
                         )}
@@ -878,8 +876,8 @@ function Users() {
                       <UserX size={28} aria-hidden="true" />
                       <span>
                         {search.trim()
-                          ? 'No users match your search.'
-                          : 'No users found.'}
+                          ? t('users.noMatches')
+                          : t('users.noUsers')}
                       </span>
                     </td>
                   </tr>
